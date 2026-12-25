@@ -313,8 +313,8 @@ function bolBul(h){
 h=h.replace(/-once$/,'-test').replace(/-sonra$/,'-cozumleme'); /* once ve sonra: ilk denemelerde verilen bağlantılar */
 if(!BUL.has(h)){const k=KISIM.findIndex(([s])=>h.endsWith('-'+s)),r=k<0?null:araBul(h.slice(0,-KISIM[k][0].length-1));BUL.set(h,r?bolum(k,r.i,r.j,r.x):null)}
 return BUL.get(h)}
-/* sayılma şartı: verildikten sonra GUN gün içinde ve en az ALT doğruyla. ALT bir ders içindir, kısa bölümde azalır, uzun bölümde artar */
-const GUN=7,ALT=3;
+/* sayılma şartı: grup mesajının kopyalandığı günden sonra GUN gün içinde ve en az ALT doğruyla. ALT bir ders içindir, kısa bölümde azalır, uzun bölümde artar */
+const GUN=3,ALT=3;
 const esik=(b,alt)=>alt?Math.max(1,Math.min(b.n,Math.ceil(alt*b.pay-1e-9))):0;
 
 const SHK=[],SHH=[];
@@ -332,7 +332,12 @@ const t=k+(d(f,6)^d(f,11)^d(f,25))+(f&g^~f&h)+SHK[i]+W[i]|0,u=(d(a,2)^d(a,13)^d(
 k=h;h=g;g=f;f=e+t|0;e=c;c=b;b=a;a=t+u|0}
 [a,b,c,e,f,g,h,k].forEach((x,i)=>{H[i]=H[i]+x|0})}
 H.forEach((x,i)=>{for(let j=0;j<4;j++)R[i*4+j]=x>>>24-j*8});return R}
-const oz=s=>Array.from(sha(s).subarray(0,8),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x&31]).join('');
+const HARF='abcdefghijkmnpqrstuvwxyz23456789',oz=s=>Array.from(sha(s).subarray(0,8),x=>HARF[x&31]).join('');
+/* Son gün bağlantının en sonunda dört harftir: ikisi gün, ikisi denetim (adresin geri kalanına bağlı, harfi değişirse tutmaz). Her mesajın son günü kendinde olduğu için
+   şubelere başka günlerde verilen aynı bölümün süresi ayrı işler. gunu: yerel tarihin gün numarası; bağlantıya 1024'e göre kalanı yazılır, t'ye en yakın gün okunur */
+const gunu=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5},gunKod=(h,n)=>{const k=HARF[n%1024>>5]+HARF[n%32];return k+oz(h+'|son|'+k).slice(0,2)},
+gunCoz=(h,s,t)=>{const n=HARF.indexOf(s[0])*32+HARF.indexOf(s[1]),y=gunu(t);return gunKod(h,n)===s?y+((n-y)%1024+1536)%1024-512:0},
+gunAd=n=>new Date(n*864e5).toLocaleDateString('tr-TR',{timeZone:'UTC',day:'numeric',month:'long',weekday:'long'});
 /* i ile j arasındaki ayetlerin anahtarları: {v: a[v]+b[v]} */
 function anahtarlar(i,j,ai,bj){const A=[ai],B=[bj],K={};
 for(let v=i;v<j;v++){A.push(oz('a'+A.at(-1)));B.push(oz('b'+B.at(-1)))}
@@ -346,19 +351,21 @@ for(let n=0;n*32<B.length;n++)sha(an+'|'+k+'|'+m.g+'|'+n).forEach((x,i)=>{B[n*32
 return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(B))}
 /* çözümlemede anahtarın son sekiz harfi derste okunmamış bir metnindir: hangisini açtığı, içeriğin nasıl başladığından anlaşılır */
 function kilitAc(b,anahtar,h){
-const L=b.i<0?8:16,ek=anahtar.slice(L);if(anahtar.length<L||ek&&(!b.k||ek.length!==8))return null;
-const K=b.i<0?{'-1':anahtar}:anahtarlar(b.i,b.j,anahtar.slice(0,8),anahtar.slice(8,16));
+const L=b.i<0?8:16;let ek=anahtar.slice(L),son=0;
+if(ek.length%8===4){son=gunCoz(h=h.slice(0,-4),ek.slice(-4),Date.now());if(!son)return null;ek=ek.slice(0,-4)} /* son gün; kayıt bundan sonrasız adresle tutulur */
+if(anahtar.length<L||ek&&(!b.k||ek.length!==8))return null;
+const K=b.i<0?{'-1':anahtar.slice(0,8)}:anahtarlar(b.i,b.j,anahtar.slice(0,8),anahtar.slice(8,16));
 try{const O=b.M.map(m=>coz(m,b.k,K[m.v]));
 if(ek){const m=YENI.find(m=>{const s=sha(ek+'|1|'+m.g+'|0');return[...atob(m.o.e.slice(0,8))].every((c,i)=>String.fromCharCode(c.charCodeAt(0)^s[i])==='{"y":"'[i])});if(!m)return null;
 const o=coz(m,1,ek);O.push(o);b=ekle(b,{...m,o})}
-return{...b,h,q:b.k?[]:O,c:b.k?O:[],im:ozet(JSON.stringify(O.map(o=>b.k?o.s:[o.b,o.s,o.o,o.d])))}}catch{return null}}
+return{...b,h,son,q:b.k?[]:O,c:b.k?O:[],im:ozet(JSON.stringify(O.map(o=>b.k?o.s:[o.b,o.s,o.o,o.d])))}}catch{return null}}
 /* önceden doldurulmuş form bağlantısı: 12345, bölüm, sonuç ve kod yer tutucudur */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScD5bCT2O1YGF5zZ8fRchgHFC-v2s8c78FTy4AGkbe89dWnbA/viewform?usp=pp_url&entry.1883781740=12345&entry.1384824097=b%C3%B6l%C3%BCm&entry.1492264915=sonu%C3%A7&entry.781290863=kod';
 const NO='tefsir4-numara';let no='';try{no=localStorage.getItem(NO)||''}catch{}if(!/^\d{5}$/.test(no))no='';
 const YER='tefsir4-ogrenci',kod=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>'BCDFGHJKLMNPRSTVYZ23456789'[x%26]).join('');
-/* n kaçıncı deneme, bas başlama anı, sn ilk denemenin süresi, ilk "Baştan çöz"den önceki ilk denemenin izi */
-const yeni=b=>({im:b.im,i:0,q:b.q.map(()=>-1),c:b.c.map(bos),kod:kod(),gon:0,n:1,bas:0,sn:0,ilk:''});
-/* Forma giden kod: <5 harf>-<deneme>-<saniye>-<ilk denemenin cevapları>. Testte her soruda seçilen şık (ABCD).
+/* son bağlantıdaki son gün, n kaçıncı deneme, bas başlama anı, sn ilk denemenin süresi, ilk "Baştan çöz"den önceki ilk denemenin izi */
+const yeni=b=>({im:b.im,i:0,q:b.q.map(()=>-1),c:b.c.map(bos),kod:kod(),gon:0,son:0,n:1,bas:0,sn:0,ilk:''});
+/* Forma giden kod: <5 harf>-<deneme>-<saniye>-<ilk denemenin cevapları>-<son günün dört harfi>. Testte her soruda seçilen şık (ABCD).
    Çözümlemede metinler / ile, açıklamalar . ile ayrılır: 0 yanlışsız, X boyamadı, S1 böldü, S2 yanındakiyle birleştirdi, S3 bir kısmını boyadı,
    K<kalem> yanlış kalem, Y<ilk>:<son> yanlış yer (Y0 ayetin tamamı), T<tür> yanlış tür. Hoca sayfasındaki sonuc.js aynı biçimi okur. */
 const SI={bol:1,birles:2},cevap=(b,x)=>b.q.length?x.q.map(s=>'ABCD'[s]).join(''):x.c.map((S,k)=>b.c[k].c.map((_,i)=>S.y.filter(y=>y.i===i).map(y=>y.t===0?'S'+(SI[y.d]||3):y.t===1?'K'+y.d:y.t===2?'X':y.t===3?'Y'+(y.d?y.d.join(':'):0):'T'+y.d).join('')||'0').join('.')).join('/');
@@ -380,7 +387,8 @@ for(let i=0;i<38;i++)y.push('<circle cx="'+(r()*400).toFixed(1)+'" cy="'+(r()*21
 [[0,0,3.4],[-23,3,2.7],[-23.3,-3.5,1.9],[36,-.5,2.7],[22.6,-15.8,2.6],[15.8,9.4,2.4],[31.3,-21.7,2.3],[36.8,-11,1.7],[21.7,-27,1.5]].forEach(p=>y.push('<circle cx="'+(296+p[0]*1.25)+'" cy="'+(66+p[1]*1.25)+'" r="'+p[2]*2.6+'" opacity=".16"/><circle cx="'+(296+p[0]*1.25)+'" cy="'+(66+p[1]*1.25)+'" r="'+p[2]*.8+'"/>'));
 ic.className='tam';
 const ac=Object.keys(st.b).map(bolH).sort((a,b)=>b.i-a.i||b.j-a.j||a.k-b.k),son=ac.find(b=>b.h===st.son)||ac[0];
-const sira=(b,uzun)=>{const x=st.b[b.h],n=adim(b),bit=x.i>=n;return '<button data-h="'+b.h+'"><b>'+(uzun?b.a:b.ad)+'</b><span>'+(uzun?b.ad+'. ':'')+(bit?(eksik(b,x)?'<i>Baştan çözmeniz gerekiyor</i>':x.gon?'Bitti':'<i>Bitti, sonucu göndermediniz</i>'):x.i?'Kaldığınız yer: '+(x.i+1)+'/'+n:(b.q.length?b.q.length+' soru':b.c.length+' metin'))+'</span>'+(bit&&x.gon&&!eksik(b,x)?im(1):'<svg class="ok1" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>')+'</button>'};
+const sure=(b,x)=>!x.son||x.i>=adim(b)&&x.gon&&!eksik(b,x)?'':x.son<gunu(Date.now())?', süresi doldu':', son gün '+gunAd(x.son).replace(/ /g,'\u00a0');
+const sira=(b,uzun)=>{const x=st.b[b.h],n=adim(b),bit=x.i>=n;return '<button data-h="'+b.h+'"><b>'+(uzun?b.a:b.ad)+'</b><span>'+(uzun?b.ad+'. ':'')+(bit?(eksik(b,x)?'<i>Baştan çözmeniz gerekiyor</i>':x.gon?'Bitti':'<i>Bitti, sonucu göndermediniz</i>'):x.i?'Kaldığınız yer: '+(x.i+1)+'/'+n:(b.q.length?b.q.length+' soru':b.c.length+' metin'))+sure(b,x)+'</span>'+(bit&&x.gon&&!eksik(b,x)?im(1):'<svg class="ok1" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>')+'</button>'};
 const eski=ac.filter(b=>b.a!==son.a); /* son ders üstte, içinde önce test */
 ic.innerHTML='<section class="kapak"><svg viewBox="0 0 400 330" preserveAspectRatio="xMaxYMin slice" fill="#fff" aria-hidden="true">'+y.join('')+'</svg><p class="ayet" lang="ar">'+V[son?son.M[0].x:0].ay.replace('[[','<mark>').replace(']]','</mark>')+'</p><h1 tabindex="-1"'+(son&&son.a.length>21?' class="uz"':'')+'>'+(son?son.a:'Tefsir IV')+'</h1><p>'+(son?'Tefsir IV':'Haftalık alıştırma')+'</p></section>'
 +(location.hash.length>1?'<p class="yok" role="alert">Bu bağlantı açılmadı. Hocanızın gruba attığı bağlantıya dokunun. Adresin bir harfi bile değişirse açılmaz.</p>':'')
@@ -425,12 +433,12 @@ function sonCiz(b,x){
 const p=puan(b,x),dg=dogru(p),es=esik(b,ALT),az=dg<es,ne=p.q?'doğru':'doğru açıklama';
 const don='<svg class="im" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M16.9 13.6a5.2 5.2 0 1 1-1.2-5.1l1.6 1.6M17.5 6.4v3.8h-3.8"/></svg>'; /* baştan */
 ic.innerHTML='<div class="bit'+(az?' az':'')+'">'+(az?don:im(1))+'<h1 tabindex="-1">'+(az?'Bir kez daha çözün':'Bitti')+'</h1><p>'+(p.d<p.q?p.q+' sorunun '+(p.q-p.d)+'’'+BE[p.q-p.d]+' yanlış yaptınız.':sonuc(p.y,p.n))+'</p></div>'+(x.gon?'<div class="uy">'+(az?'Bu sonuç sayılmaz: en az '+es+' '+ne+' gerekiyor. Baştan çözüp yeniden gönderin.':'Formda “Gönder”e basmadıysanız sonuç hocanıza ulaşmadı.')+'<br><button class="ince" id="yine">Formu yeniden aç</button><button class="ince" id="degis">Numaram '+no+' değil</button></div>':'')+yanlislar(b,x)+(az?x.gon?'':'<button class="ince" id="boyle">Bu hâliyle gönder</button>':'<button class="ince" id="bastan">Baştan çöz</button>');
-const bastan=()=>{const y=yeni(b);y.n=(x.n||1)+1;y.ilk=iz(b,x);st.b[b.h]=y;kaydet();ciz()},sor=()=>{numSor=true;ciz()},gonder=()=>no?formAc(b,x):sor();
+const bastan=()=>{const y=yeni(b);y.n=(x.n||1)+1;y.ilk=iz(b,x);y.son=x.son;st.b[b.h]=y;kaydet();ciz()},sor=()=>{numSor=true;ciz()},gonder=()=>no?formAc(b,x):sor();
 if($('bastan'))$('bastan').onclick=bastan;
 if(x.gon){$('yine').onclick=()=>formAc(b,x);$('degis').onclick=sor}
 if(az){if($('boyle'))$('boyle').onclick=gonder;if(!x.gon)bildir(null,'Bu bölüm en az '+es+' '+ne+'yla sayılır, sizde '+(dg||'hiç')+' doğru '+(dg?'var':'yok')+'. Yanlışlarınıza bakıp baştan çözün.');dugme('Baştan çöz',bastan)}
 else if(x.gon)dugme('Başa dön',()=>{location.hash=''});
-else{bildir(null,'Bağlantı verildikten sonra '+GUN+' gün içinde gönderin.'+(p.q-p.d||p.y?' Yanlışlarınız puanınızı düşürmez, hocanız nerede takıldığınızı görür.':''));dugme('Sonucu gönder',gonder)}
+else{bildir(null,(!x.son?'Sonucu hocanıza gönderin.':x.son<gunu(Date.now())?'Süre '+gunAd(x.son)+' günü doldu, yine de gönderebilirsiniz.':'Son gün '+gunAd(x.son)+'.')+(p.q-p.d||p.y?' Yanlışlarınız puanınızı düşürmez, hocanız nerede takıldığınızı görür.':''));dugme('Sonucu gönder',gonder)}
 }
 function numCiz(b,x){
 ic.innerHTML='<div class="form"><h1 tabindex="-1">Öğrenci numaranız</h1><label for="num">Son 5 hanesi</label><input id="num" inputmode="numeric" autocomplete="off" value="'+no+'"><button class="git" id="ac">Formu aç</button><p class="ym">Telefonunuz hatırlayacak, bir daha sorulmayacak.</p></div>';
@@ -439,7 +447,7 @@ n.oninput=bak;bak();n.onkeydown=e=>{if(e.key==='Enter'&&!a.disabled)a.click()};
 a.onclick=()=>{no=n.value;try{localStorage.setItem(NO,no)}catch{}numSor=false;a.textContent='Form açılıyor…';a.disabled=true;formAc(b,x)};
 }
 function formAc(b,x){
-const u=new URL(FORM),Y={12345:no,'bölüm':b.tam,'sonuç':sonucYaz(b,x),kod:[x.kod,x.n||1,iz(b,x)].join('-')};
+const u=new URL(FORM),Y={12345:no,'bölüm':b.tam,'sonuç':sonucYaz(b,x),kod:[x.kod,x.n||1,iz(b,x),...x.son?[gunKod(b.h,x.son)]:[]].join('-')};
 [...u.searchParams].forEach(([k,d])=>{if(Object.hasOwn(Y,d))u.searchParams.set(k,Y[d])});u.searchParams.set('hl','tr');
 x.gon=1;kaydet();if(!ana.hidden){ana.textContent='Form açılıyor…';ana.disabled=true}
 location.href=u.href;
@@ -449,7 +457,7 @@ function ciz(){
 const b=bol();m=null;$('kalalt').innerHTML='';bildir(null,'');dugme();
 ust.hidden=!b;ic.className='';document.title=b?b.tam:'Tefsir IV alıştırmaları';
 if(!b){kapak();scrollTo(0,0);return}
-const x=st.b[b.h]||(st.b[b.h]=yeni(b)),n=adim(b),metin=x.i>=b.q.length&&x.i<n;if(st.son!==b.h||!x.i&&!x.bas){st.son=b.h;if(!x.i&&!x.bas)x.bas=Date.now();kaydet()}
+const x=st.b[b.h]||(st.b[b.h]=yeni(b)),n=adim(b),metin=x.i>=b.q.length&&x.i<n;if(b.son>(x.son||0)){x.son=b.son;kaydet()}if(st.son!==b.h||!x.i&&!x.bas){st.son=b.h;if(!x.i&&!x.bas)x.bas=Date.now();kaydet()}
 ust.querySelector('i').style.width=100*Math.min(x.i,n)/n+'%';const pr=ust.querySelector('.yol');pr.setAttribute('aria-valuemax',n);pr.setAttribute('aria-valuenow',Math.min(x.i,n));
 $('kac').textContent=x.i<n?(x.i+1)+'/'+n:'';$('soru').hidden=!metin||!st.tan||yardim;
 if(x.i<b.q.length)soruCiz(b,x);else if(metin)(!st.tan||yardim?tanit:metinCiz)(b,x);else(numSor?numCiz:sonCiz)(b,x);
