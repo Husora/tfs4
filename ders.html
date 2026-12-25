@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sınıf ekranı</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Source+Sans+3:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1b1d21;--soft:#5a5f67;--line:#dddbd4;--box:#f3f2ee;--ayet:#0b57a4;--mark:#ffe487;--band:#1159a8;--okt:#23631d;--okb:#e6f3dd;--okl:#8abf79;--not:#9c2323;--nob:#fbe7e5;--nol:#e39c95;--k0:#ffe487;--k1:#d9d3fb;--k2:#b4e6d2;--k3:#fbcbb1;--k4:#fac5da;--k5:#c3daf1;--bos:#fff;--iy:#2b7d33;--ko:#c42b2b;--sec:#cfe3f9;--yes:#23753a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+a{color:var(--ayet)}:focus-visible{outline:3px solid var(--ayet);outline-offset:2px}
+.ar,.arin{font-family:Amiri,"Scheherazade New","Traditional Arabic",serif}.arin{font-size:1.2em;line-height:1.3;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.satir{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);margin:0 0 6px}
+.satir b{color:var(--ink);font-size:17px}.satir i{font-style:normal;color:var(--ayet)}.satir span+span{white-space:nowrap;flex:none}
+.ar{background:var(--box);border-radius:12px;padding:10px 18px;margin:0 0 12px;direction:rtl;text-align:right;font-size:26px;line-height:2}
+.im{width:24px;height:24px;flex:none;vertical-align:-6px;margin-inline-end:8px}.im circle{fill:var(--iy)}.im.ko circle{fill:var(--ko)}
+.im path{fill:none;stroke:#fff;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.cz{padding-block:20px 24px;border-bottom:1px solid var(--line);scroll-margin-top:6px}
+.cz .ar{line-height:2.7;padding-block:12px 6px;-webkit-tap-highlight-color:transparent}
+.cz .p{color:var(--ayet)}.cz .nw{white-space:nowrap}
+.cz .w,.cz .t{display:inline-block;position:relative;padding:0 3px;line-height:1.6;white-space:nowrap}
+.cz .yersor,.cz .boya{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cz .yersor .w,.cz .boya .t{cursor:pointer;touch-action:none}.cz .yersor .p{border-bottom:2px solid var(--ayet)}
+.cz .t .im{position:absolute;right:-8px;top:-25px;width:19px;height:19px;margin:0}.cz .t[data-e]:has(.im)::before{right:14px}
+.cz .t.b,.cz .w.b{background:var(--c);box-shadow:calc(0px - var(--g,0px)) 0 0 var(--c)}
+.cz .t[data-e]::before{content:attr(data-e);position:absolute;right:2px;top:-21px;font:13px/1 "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--soft);white-space:nowrap;direction:ltr}
+.ask{font-size:19px;font-weight:600;line-height:1.45;margin:0 0 10px;outline:0}
+.arac{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.kal,.dug{display:contents}
+.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px;margin:0 0 10px}.sec:empty,.arac:not(:has(button)){display:none}
+.sec button{text-align:left}.sec .no .im{float:right;margin:0 -2px 0 10px}.sec .no{background:var(--nob);border-color:var(--nol);color:var(--not)}
+.dug .ana{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.kal button{display:inline-flex;align-items:center;gap:8px;padding:8px 11px}.kal .renk{background:var(--c)}
+.kal button[aria-pressed=true]{border:2px solid var(--ink);padding:7px 10px}
+.geri{margin:0;min-height:1.55em}
+.cl{list-style:none;margin:4px 0 0;padding:0}.cl li{padding:8px 0;border-top:1px solid var(--line)}.cl li:first-child{border-top:0}.cl small{font-size:15px;color:var(--soft)}
+.cl .im{width:20px;height:20px;vertical-align:-4px}.cl .arin{line-height:1.7}.cl .ne{margin-inline-start:14px}
+@media(max-width:480px){.ar{font-size:24px;padding-inline:14px}}
+
+#sinif{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color-scheme:light;background:#fff;color:#14161a;--bg:#fff;--ink:#14161a;--soft:#4a505a;--line:#cfd2d8;--box:#fff;--ayet:#0a4fa0;--k0:#ffd84f;--k1:#c8bcff;--k2:#8fe0bf;--k3:#ffb98d;--k4:#ffa9cd;--k5:#a3cdfa;--sec:#d9dce2;--okb:#d9f2a4;--bos:#e9ebef}
+#sinif[hidden]{display:none}
+#sinif header,#sinif footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px clamp(14px,3vw,44px)}
+#sinif header{border-bottom:1px solid var(--line)}#sinif footer{border-top:1px solid var(--line);justify-content:space-between}
+#sinif button{font-size:clamp(16px,1.35vw,22px);border-color:#9aa0aa}#sinif button:disabled{opacity:.35;cursor:default}
+#sinif .ana{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}#sinif .ileri{min-width:clamp(150px,15vw,240px)}
+#sinif .ad{font-size:clamp(18px,1.9vw,30px);line-height:1.2}#sinif .rk{color:var(--soft);font-size:clamp(16px,1.35vw,22px);margin-inline-end:auto}#sinif .rk i{font-style:normal;color:var(--ayet)}
+#sinif .kip{display:flex}#sinif .kip button{border-radius:8px 0 0 8px}#sinif .kip button+button{border-radius:0 8px 8px 0;margin-left:-1px}#sinif .kip [aria-pressed=true]{background:#e4e7ec;font-weight:600}
+#sinif nav{display:flex;flex-wrap:wrap;gap:4px}#sinif nav button{border-color:transparent;min-width:44px;padding:8px}#sinif nav [aria-current]{border-color:var(--ink);font-weight:700}
+#sinif .orta{display:flex;flex-direction:column;overflow:auto;padding:clamp(6px,1.6vh,22px) clamp(14px,4vw,70px);border:0;scroll-margin:0}
+#sinif .ar{flex:none;background:none;border-radius:0;margin:0;padding:.3em 0 0;line-height:2.55;text-wrap:balance}
+#sinif .t,#sinif .w{padding:0 .11em}
+#sinif .orta .t[data-e]::before,#sinif .orta .w[data-e]::before{content:attr(data-e);position:absolute;right:.2em;top:-1.62em;font:600 .44em/1 "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--soft);white-space:nowrap;direction:ltr}
+#sinif .orta .t[data-e]:has(.im)::before{right:1.3em}#sinif .orta .t .im{width:.72em;height:.72em;right:-.3em;top:-.95em}
+#sinif .orta .w.b[data-e]::before{color:#2c6b1c}#sinif .orta .sl[data-e]::before{right:auto;left:0}
+#sinif:not(.kalemle) .orta .w.b::after{content:"";position:absolute;right:0;left:calc(0px - var(--g,0px));bottom:0;height:.08em;background:#3d8a27}
+#sinif .alan{flex:none;margin-top:clamp(6px,1.6vh,20px)}
+#sinif .ask{font-size:clamp(22px,2.9vw,50px);line-height:1.25;margin:0;font-weight:700}#sinif .say{font-weight:400;color:var(--soft);margin-inline-end:.5em}
+#sinif .cev{font-size:clamp(19px,2.2vw,38px);line-height:1.35;margin:.25em 0 0}#sinif .cev small{display:block;font-size:.74em;color:var(--soft);margin-top:.15em}#sinif .cev:empty{display:none}
+#sinif .arin{font-size:1.15em}
+#sinif:not(.kalemle) .geri,#sinif:not(.kalemle) .arac{display:none}
+#sinif.kalemle .ask{font-size:clamp(20px,2.1vw,34px)}#sinif.kalemle .geri{font-size:clamp(17px,1.6vw,26px);margin:.2em 0 .5em}
+#sinif .kal button,#sinif .dug button{font-size:clamp(16px,1.6vw,28px)}#sinif .kal [aria-pressed=true]{border-color:var(--ink);background:var(--c);font-weight:600}
+#sinif.kalemle .ileri{background:none;color:var(--ink);font-weight:400}#sinif .kal .renk{width:1.2em;height:1.2em}
+#sinif .cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));column-gap:40px;font-size:clamp(17px,1.4vw,22px)}#sinif .cl li:first-child{border-top:1px solid var(--line)}
+#sinif .sec{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(300px,29vw)),1fr))}#sinif .sec button{font-size:clamp(16px,1.6vw,28px)}
+</style>
+</head>
+<body>
+<noscript>Bu sayfa için tarayıcıda JavaScript açık olmalı.</noscript>
+<script type="application/json" id="veri">[{"y":"Bakara 4","s":["a|\u0648\u064e\u0627\u0644\u064e\u0651\u0630\u0650\u064a\u0646\u064e|\u064a\u064f\u0624\u0652\u0645\u0650\u0646\u064f\u0648\u0646\u064e|\u0628\u0650\u0645\u0627|\u0623\u064f\u0646\u0652\u0632\u0650\u0644\u064e|\u0625\u0650\u0644\u064e\u064a\u0652\u0643\u064e","\u0623\u064e\u064a\u0650 \u0627\u0644\u0642\u064f\u0631\u0652\u0622\u0646\u0650","a|\u0648\u064e\u0645\u0627|\u0623\u064f\u0646\u0652\u0632\u0650\u0644\u064e|\u0645\u0650\u0646\u0652|\u0642\u064e\u0628\u0652\u0644\u0650\u0643\u064e","\u0623\u064e\u064a\u0650 \u0627\u0644\u062a\u064e\u0651\u0648\u0652\u0631\u0627\u0629\u0650 \u0648\u064e\u0627\u0644\u0625\u0650\u0646\u0652\u062c\u0650\u064a\u0644\u0650 \u0648\u064e\u063a\u064e\u064a\u0652\u0631\u0650\u0647\u0650\u0645\u0627","a|\u0648\u064e\u0628\u0650\u0627\u0644\u0622\u062e\u0650\u0631\u064e\u0629\u0650|\u0647\u064f\u0645\u0652|\u064a\u064f\u0648\u0642\u0650\u0646\u064f\u0648\u0646\u064e","\u064a\u064e\u0639\u0652\u0644\u064e\u0645\u064f\u0648\u0646\u064e"],"c":[{"y":[3,5],"a":0,"et":"ne","n":"Neyin kastedildi\u011fi: Kur\u2019an","t":[1],"k":[[3,3],[3,4],[4,5]],"yi":{"1-5":"Fazla se\u00e7tiniz: yaln\u0131z \u201csana indirilen\u201d s\u00f6z\u00fcn\u00fc a\u00e7\u0131kl\u0131yor.","2-5":"Fazla se\u00e7tiniz: yaln\u0131z \u201csana indirilen\u201d s\u00f6z\u00fcn\u00fc a\u00e7\u0131kl\u0131yor."},"ti":{"0":"\u201cSana indirilen\u201d s\u00f6z\u00fcn\u00fcn kar\u015f\u0131l\u0131\u011f\u0131 Kur\u2019an demek de\u011fil. M\u00fcfessir onunla neyin kastedildi\u011fini s\u00f6yl\u00fcyor.","4":"Neye inand\u0131klar\u0131 ayette var: \u201csana indirilene\u201d. M\u00fcfessir onun ne oldu\u011funu s\u00f6yl\u00fcyor."}},{"y":[6,9],"a":0,"et":"neler","n":"Neyin kastedildi\u011fi: Tevrat, \u0130ncil ve \u00f6b\u00fcr kitaplar","t":[1],"k":[[6,6],[6,7],[7,9]],"yi":{},"ti":{"0":"\u201cSenden \u00f6nce indirilen\u201d s\u00f6z\u00fcyle nelerin kastedildi\u011fi s\u00f6yleniyor.","4":"Neye inand\u0131klar\u0131 ayette var. M\u00fcfessir onun neler oldu\u011funu s\u00f6yl\u00fcyor."}},{"y":[12,12],"a":0,"et":"kelime anlam\u0131","n":"Kelime anlam\u0131: bilirler","t":[0],"k":[[11,12]],"yi":{},"ti":{"1":"Bir ki\u015fi ya da \u015fey g\u00f6sterilmiyor, fiilin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor.","4":"Neyi bildikleri ayette var: \u00e2hireti. Bu s\u00f6z fiilin kar\u015f\u0131l\u0131\u011f\u0131.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}}],"sor":["Hz. Peygamber\u2019e indirilen ne?","Ondan \u00f6nce indirilen ne?","\u00ab\u064a\u064f\u0648\u0642\u0650\u0646\u064f\u0648\u0646\u064e\u00bb ne demek?"],"ip":{"\u0623\u064e\u064a\u0650 \u0627\u0644\u062a\u064e\u0651\u0648\u0652\u0631\u0627\u0629\u0650":"Devam\u0131 var: ba\u015fka kitaplar da say\u0131l\u0131yor.","\u0648\u064e\u0627\u0644\u0625\u0650\u0646\u0652\u062c\u0650\u064a\u0644\u0650 \u0648\u064e\u063a\u064e\u064a\u0652\u0631\u0650\u0647\u0650\u0645\u0627":"Daha \u00f6nce ba\u015fl\u0131yor: kitaplar bir arada say\u0131l\u0131yor."}},{"y":"Bakara 201, ba\u015f taraf\u0131","s":["a|\u0648\u064e\u0645\u0650\u0646\u0652\u0647\u064f\u0645\u0652|\u0645\u064e\u0646\u0652|\u064a\u064e\u0642\u064f\u0648\u0644\u064f|\u0631\u064e\u0628\u064e\u0651\u0646\u0627|\u0622\u062a\u0650\u0646\u0627|\u0641\u0650\u064a|\u0627\u0644\u062f\u064f\u0651\u0646\u0652\u064a\u0627|\u062d\u064e\u0633\u064e\u0646\u064e\u0629\u064b","\u0646\u0650\u0639\u0652\u0645\u064e\u0629\u064b","a|\u0648\u064e\u0641\u0650\u064a|\u0627\u0644\u0622\u062e\u0650\u0631\u064e\u0629\u0650|\u062d\u064e\u0633\u064e\u0646\u064e\u0629\u064b","\u0647\u0650\u064a\u064e \u0627\u0644\u062c\u064e\u0646\u064e\u0651\u0629\u064f","a|\u0648\u064e\u0642\u0650\u0646\u0627|\u0639\u064e\u0630\u0627\u0628\u064e|\u0627\u0644\u0646\u0651\u0627\u0631\u0650","\u0628\u0650\u0639\u064e\u062f\u064e\u0645\u0650 \u062f\u064f\u062e\u064f\u0648\u0644\u0650\u0647\u0627"],"c":[{"y":[8,8],"a":0,"et":"ne","n":"Neyin kastedildi\u011fi: nimet","t":[1,0],"k":[[6,8]],"yi":{},"ti":{"4":"Ne istedikleri ayette var: \u201cbir g\u00fczellik\u201d. M\u00fcfessir onun ne oldu\u011funu s\u00f6yl\u00fcyor.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}},{"y":[11,11],"a":0,"et":"ne","n":"Neyin kastedildi\u011fi: cennet","t":[1],"k":[[9,11]],"yi":{},"ti":{"0":"\u00ab\u062d\u064e\u0633\u064e\u0646\u064e\u0629\u00bb g\u00fczellik demek, cennet demek de\u011fil. M\u00fcfessir bu g\u00fczelli\u011fin ne oldu\u011funu s\u00f6yl\u00fcyor.","5":"Bir i\u015fin yeri de\u011fil, \u00e2hirette istenen g\u00fczelli\u011fin ne oldu\u011fu s\u00f6yleniyor.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}},{"y":[12,14],"a":0,"et":"neyle","n":"T\u00fcmle\u00e7, neyle koruyaca\u011f\u0131: oraya hi\u00e7 sokmayarak","t":[4,6],"k":[[12,12],[12,13],[13,14]],"yi":{},"ti":{"0":"\u00ab\u0642\u0650\u0646\u0627\u00bb \u201cbizi koru\u201d demek. Bu s\u00f6z nas\u0131l koruyaca\u011f\u0131n\u0131 s\u00f6yl\u00fcyor.","1":"Bir ki\u015fi ya da \u015fey g\u00f6sterilmiyor. Bu s\u00f6z nas\u0131l koruyaca\u011f\u0131n\u0131 s\u00f6yl\u00fcyor."}}],"sor":["D\u00fcnyada g\u00fczellik ne?","\u00c2hirette g\u00fczellik ne?","Ate\u015fin azab\u0131ndan nas\u0131l korur?"],"ip":{"\u0627\u0644\u062c\u064e\u0646\u064e\u0651\u0629\u064f":"Daha \u00f6nce ba\u015fl\u0131yor: \u00ab\u0647\u0650\u064a\u064e\u00bb \u201co\u201d demek."}},{"y":"Fetih 29, ba\u015f taraf\u0131","s":["a|\u0645\u064f\u062d\u064e\u0645\u064e\u0651\u062f\u064c","\u0645\u064f\u0628\u0652\u062a\u064e\u062f\u064e\u0623\u064c","a|\u0631\u064e\u0633\u064f\u0648\u0644\u064f|\u0627\u0644\u0644\u0647\u0650","\u062e\u064e\u0628\u064e\u0631\u064f\u0647\u064f","a|\u0648\u064e\u0627\u0644\u064e\u0651\u0630\u0650\u064a\u0646\u064e|\u0645\u064e\u0639\u064e\u0647\u064f","\u0623\u064e\u064a\u0652 \u0623\u064e\u0635\u0652\u062d\u0627\u0628\u064f\u0647\u064f \u0645\u0650\u0646\u064e \u0627\u0644\u0645\u064f\u0624\u0652\u0645\u0650\u0646\u0650\u064a\u0646\u064e"],"c":[{"y":[1,1],"a":2,"et":"nahiv","n":"C\u00fcmledeki g\u00f6revi: m\u00fcbteda","t":null,"k":[],"yi":{},"ti":{}},{"y":[2,3],"a":2,"et":"nahiv","n":"C\u00fcmledeki g\u00f6revi: haber","t":null,"k":[[2,2]],"yi":{},"ti":{}},{"y":[4,5],"a":0,"et":"kim","n":"Kimin kastedildi\u011fi: m\u00fcminlerden olan ashab\u0131","t":[1],"k":[[4,4]],"yi":{},"ti":{"0":"\u201cOnunla birlikte olanlar\u201d s\u00f6z\u00fcn\u00fcn kar\u015f\u0131l\u0131\u011f\u0131 de\u011fil, kimler oldu\u011fu s\u00f6yleniyor.","3":"Burada bir fiil yok. Bu s\u00f6z kimler oldu\u011funu s\u00f6yl\u00fcyor.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}}],"sor":["\u00ab\u0645\u064f\u062d\u064e\u0645\u064e\u0651\u062f\u064c\u00bb c\u00fcmlede hangi \u00f6ge?","\u00ab\u0631\u064e\u0633\u064f\u0648\u0644\u064f \u0627\u0644\u0644\u0647\u0650\u00bb hangi \u00f6ge?","Onunla birlikte olanlar kim?"],"is":"\u00ab\u0645\u064f\u0628\u0652\u062a\u064e\u062f\u064e\u0623\u064c\u00bb, \u00ab\u062e\u064e\u0628\u064e\u0631\u064f\u0647\u064f\u00bb","ip":{"\u0623\u064e\u064a\u0652 \u0623\u064e\u0635\u0652\u062d\u0627\u0628\u064f\u0647\u064f":"Devam\u0131 var: hangi arkada\u015flar\u0131 oldu\u011fu da s\u00f6yleniyor.","\u0645\u0650\u0646\u064e \u0627\u0644\u0645\u064f\u0624\u0652\u0645\u0650\u0646\u0650\u064a\u0646\u064e":"Daha \u00f6nce ba\u015fl\u0131yor: bu s\u00f6z \u00ab\u0623\u064e\u0635\u0652\u062d\u0627\u0628\u064f\u0647\u064f\u00bb kelimesini tamaml\u0131yor."}},{"y":"T\u00een 3","s":["a|\u0648\u064e\u0647\u0630\u0627|\u0627\u0644\u0628\u064e\u0644\u064e\u062f\u0650|\u0627\u0644\u0623\u064e\u0645\u0650\u064a\u0646\u0650","\u0645\u064e\u0643\u064e\u0651\u0629\u064e","\u0644\u0650\u0623\u064e\u0645\u0652\u0646\u0650 \u0627\u0644\u0646\u0651\u0627\u0633\u0650 \u0641\u0650\u064a\u0647\u0627 \u062c\u0627\u0647\u0650\u0644\u0650\u064a\u064e\u0651\u0629\u064b \u0648\u064e\u0625\u0650\u0633\u0652\u0644\u0627\u0645\u064b\u0627"],"c":[{"y":[2,3],"a":0,"et":"hangisi","n":"Neyin kastedildi\u011fi: Mekke","t":[1],"k":[[1,3],[1,2],[2,2]],"yi":{"3-3":"Eksik se\u00e7tiniz: \u201c\u015fehir\u201d s\u00f6z\u00fcn\u00fc de almal\u0131s\u0131n\u0131z."},"ti":{"0":"\u201cG\u00fcvenli \u015fehir\u201d s\u00f6z\u00fcn\u00fcn kar\u015f\u0131l\u0131\u011f\u0131 de\u011fil, hangi \u015fehir oldu\u011fu s\u00f6yleniyor.","5":"Bir i\u015fin nerede oldu\u011fu de\u011fil, hangi \u015fehrin kastedildi\u011fi s\u00f6yleniyor.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}},{"y":[3,3],"a":4,"et":"neden","n":"Neden \u201cg\u00fcvenli\u201d dendi\u011fi: insanlar orada \u0130sl\u00e2m\u2019dan \u00f6nce de sonra da g\u00fcvende oldu\u011fu i\u00e7in","t":null,"k":[[2,3],[1,3]],"yi":{"2-2":"Buras\u0131 de\u011fil: \u00ab\u0623\u064e\u0645\u0652\u0646\u00bb g\u00fcven demek, ayn\u0131 k\u00f6kten kelimeyi aray\u0131n.","1-2":"Buras\u0131 de\u011fil: \u00ab\u0623\u064e\u0645\u0652\u0646\u00bb g\u00fcven demek, ayn\u0131 k\u00f6kten kelimeyi aray\u0131n."},"ti":{},"ak":[4,0]}],"sor":["Hangi \u015fehir?","Neden \u201cg\u00fcvenli\u201d denmi\u015f?"],"is":"\u00ab\u0644\u0650\u0623\u064e\u0645\u0652\u0646\u0650\u00bb: \u201c\u2026oldu\u011fu i\u00e7in\u201d","ip":{"\u0645\u064e\u0643\u064e\u0651\u0629\u064e \u0644\u0650\u0623\u064e\u0645\u0652\u0646\u0650 \u0627\u0644\u0646\u0651\u0627\u0633\u0650 \u0641\u0650\u064a\u0647\u0627 \u062c\u0627\u0647\u0650\u0644\u0650\u064a\u064e\u0651\u0629\u064b \u0648\u064e\u0625\u0650\u0633\u0652\u0644\u0627\u0645\u064b\u0627":"Burada iki a\u00e7\u0131klama var: \u00f6nce hangi \u015fehir oldu\u011fu, sonra neden g\u00fcvenli dendi\u011fi.","\u0644\u0650\u0623\u064e\u0645\u0652\u0646\u0650 \u0627\u0644\u0646\u0651\u0627\u0633\u0650 \u0641\u0650\u064a\u0647\u0627":"Devam\u0131 var: ne zaman g\u00fcvende olduklar\u0131 da s\u00f6yleniyor.","\u062c\u0627\u0647\u0650\u0644\u0650\u064a\u064e\u0651\u0629\u064b \u0648\u064e\u0625\u0650\u0633\u0652\u0644\u0627\u0645\u064b\u0627":"Daha \u00f6nce ba\u015fl\u0131yor: g\u00fcvende olduklar\u0131 zaman\u0131 s\u00f6yleyerek \u00f6nceki s\u00f6z\u00fc tamaml\u0131yor."}},{"y":"Z\u00fcmer 53","s":["a|\u0642\u064f\u0644\u0652|\u064a\u0627|\u0639\u0650\u0628\u0627\u062f\u0650\u064a\u064e|\u0627\u0644\u064e\u0651\u0630\u0650\u064a\u0646\u064e|\u0623\u064e\u0633\u0652\u0631\u064e\u0641\u064f\u0648\u0627|\u0639\u064e\u0644\u0649|\u0623\u064e\u0646\u0652\u0641\u064f\u0633\u0650\u0647\u0650\u0645\u0652|\u0644\u0627|\u062a\u064e\u0642\u0652\u0646\u064e\u0637\u064f\u0648\u0627","\u0628\u0650\u0643\u064e\u0633\u0652\u0631\u0650 \u0627\u0644\u0646\u064f\u0651\u0648\u0646\u0650 \u0648\u064e\u0641\u064e\u062a\u0652\u062d\u0650\u0647\u0627 \u0648\u064e\u0642\u064f\u0631\u0650\u0626\u064e \u0628\u0650\u0636\u064e\u0645\u0650\u0651\u0647\u0627","\u062a\u064e\u064a\u0652\u0623\u064e\u0633\u064f\u0648\u0627","a|\u0645\u0650\u0646\u0652|\u0631\u064e\u062d\u0652\u0645\u064e\u0629\u0650|\u0627\u0644\u0644\u0647\u0650|\u0625\u0650\u0646\u064e\u0651|\u0627\u0644\u0644\u0647\u064e|\u064a\u064e\u063a\u0652\u0641\u0650\u0631\u064f|\u0627\u0644\u0630\u064f\u0651\u0646\u064f\u0648\u0628\u064e|\u062c\u064e\u0645\u0650\u064a\u0639\u064b\u0627|\u0625\u0650\u0646\u064e\u0651\u0647\u064f|\u0647\u064f\u0648\u064e|\u0627\u0644\u063a\u064e\u0641\u064f\u0648\u0631\u064f|\u0627\u0644\u0631\u064e\u0651\u062d\u0650\u064a\u0645\u064f"],"c":[{"y":[9,9],"a":1,"et":"k\u0131raat","n":"K\u0131raat: n\u00fbn harfi esreli, \u00fcst\u00fcnl\u00fc ve \u00f6treli okunuyor","t":null,"k":[[8,9]],"yi":{},"ti":{}},{"y":[9,9],"a":0,"et":"kelime anlam\u0131","n":"Kelime anlam\u0131: \u00fcmit kesmek","t":[0],"k":[[8,9]],"yi":{},"ti":{"3":"Kimin \u00fcmit kesti\u011fi de\u011fil, fiilin ne demek oldu\u011fu s\u00f6yleniyor.","2":"Kime seslenildi\u011fi de\u011fil, fiilin ne demek oldu\u011fu s\u00f6yleniyor.","4":"Neyden \u00fcmit kesmeyecekleri ayette var: Allah\u2019\u0131n rahmetinden. Bu s\u00f6z fiilin kar\u015f\u0131l\u0131\u011f\u0131.","1":"Bir ki\u015fi ya da \u015fey g\u00f6sterilmiyor, fiilin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}}],"sor":["Nas\u0131l okunuyor?","\u00ab\u062a\u064e\u0642\u0652\u0646\u064e\u0637\u064f\u0648\u0627\u00bb ne demek?"],"is":"\u00ab\u0628\u0650\u0643\u064e\u0633\u0652\u0631\u0650\u00bb, \u00ab\u0641\u064e\u062a\u0652\u062d\u00bb, \u00ab\u0642\u064f\u0631\u0650\u0626\u064e\u00bb","ip":{"\u0628\u0650\u0643\u064e\u0633\u0652\u0631\u0650 \u0627\u0644\u0646\u064f\u0651\u0648\u0646\u0650 \u0648\u064e\u0641\u064e\u062a\u0652\u062d\u0650\u0647\u0627 \u0648\u064e\u0642\u064f\u0631\u0650\u0626\u064e \u0628\u0650\u0636\u064e\u0645\u0650\u0651\u0647\u0627 \u062a\u064e\u064a\u0652\u0623\u064e\u0633\u064f\u0648\u0627":"Burada iki a\u00e7\u0131klama var: \u00f6nce okunu\u015fu, sonra anlam\u0131.","\u0628\u0650\u0643\u064e\u0633\u0652\u0631\u0650 \u0627\u0644\u0646\u064f\u0651\u0648\u0646\u0650 \u0648\u064e\u0641\u064e\u062a\u0652\u062d\u0650\u0647\u0627":"Devam\u0131 var: \u00fc\u00e7\u00fcnc\u00fc okuyu\u015f da s\u00f6yleniyor.","\u0648\u064e\u0642\u064f\u0631\u0650\u0626\u064e \u0628\u0650\u0636\u064e\u0645\u0650\u0651\u0647\u0627":"Daha \u00f6nce ba\u015fl\u0131yor: okuyu\u015flar\u0131n hepsi birlikte s\u00f6yleniyor.","\u0628\u0650\u0643\u064e\u0633\u0652\u0631\u0650 \u0627\u0644\u0646\u064f\u0651\u0648\u0646\u0650":"Devam\u0131 var: \u00f6b\u00fcr okuyu\u015flar da s\u00f6yleniyor."}},{"y":"Bakara 125, sonu","s":["a|\u0637\u064e\u0647\u0650\u0651\u0631\u0627|\u0628\u064e\u064a\u0652\u062a\u0650\u064a\u064e","\u0645\u0650\u0646\u064e \u0627\u0644\u0623\u064e\u0648\u0652\u062b\u0627\u0646\u0650","a|\u0644\u0650\u0644\u0637\u0651\u0627\u0626\u0650\u0641\u0650\u064a\u0646\u064e|\u0648\u064e\u0627\u0644\u0639\u0627\u0643\u0650\u0641\u0650\u064a\u0646\u064e","\u0627\u0644\u0645\u064f\u0642\u0650\u064a\u0645\u0650\u064a\u0646\u064e \u0641\u0650\u064a\u0647\u0650","a|\u0648\u064e\u0627\u0644\u0631\u064f\u0651\u0643\u064e\u0651\u0639\u0650|\u0627\u0644\u0633\u064f\u0651\u062c\u064f\u0648\u062f\u0650","\u062c\u064e\u0645\u0652\u0639\u064f \u0631\u0627\u0643\u0650\u0639\u064d \u0648\u064e\u0633\u0627\u062c\u0650\u062f\u064d","\u0627\u0644\u0645\u064f\u0635\u064e\u0644\u0650\u0651\u064a\u0646\u064e"],"c":[{"y":[1,2],"a":0,"et":"neyden","n":"T\u00fcmle\u00e7, neyden temizleyecekleri: putlardan","t":[4],"k":[[1,1]],"yi":{"2-2":"Eksik se\u00e7tiniz: temizleme i\u015fini g\u00f6steren kelimeyi de almal\u0131s\u0131n\u0131z."},"ti":{"0":"\u00ab\u0637\u064e\u0647\u0650\u0651\u0631\u0627\u00bb \u201ctemizleyin\u201d demek. Bu s\u00f6z neyden temizlenece\u011fini s\u00f6yl\u00fcyor.","1":"Ayetteki bir isim a\u00e7\u0131klanm\u0131yor. Bu s\u00f6z \u201cneyden?\u201d sorusuna cevap veriyor."}},{"y":[4,4],"a":0,"et":"kelime anlam\u0131","n":"Kelime anlam\u0131: orada kalanlar","t":[0],"k":[],"yi":{"3-4":"Fazla se\u00e7tiniz: \u00ab\u0627\u0644\u0637\u0651\u0627\u0626\u0650\u0641\u0650\u064a\u0646\u064e\u00bb tavaf edenler demek, bu s\u00f6z onu a\u00e7\u0131klam\u0131yor.","3-3":"Buras\u0131 de\u011fil: bu kelime tavaf edenler demek."},"ti":{"1":"Belli bir ki\u015fi ya da \u015fey g\u00f6sterilmiyor, kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor.","5":"Nerede kald\u0131klar\u0131 da s\u00f6yleniyor, ama s\u00f6z kelimenin kendisini de kar\u015f\u0131l\u0131yor: \u00ab\u0627\u0644\u0645\u064f\u0642\u0650\u064a\u0645\u0650\u064a\u0646\u064e\u00bb.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}},{"y":[5,6],"a":3,"et":"sarf","n":"Sarf: \u00ab\u0631\u0627\u0643\u0650\u0639\u00bb ve \u00ab\u0633\u0627\u062c\u0650\u062f\u00bb kelimelerinin \u00e7o\u011fulu","t":null,"k":[],"yi":{"5-5":"Eksik se\u00e7tiniz: iki kelimenin tekili s\u00f6yleniyor.","6-6":"Eksik se\u00e7tiniz: iki kelimenin tekili s\u00f6yleniyor."},"ti":{}},{"y":[5,6],"a":0,"et":"kim","n":"Kimin kastedildi\u011fi: namaz k\u0131lanlar","t":[1,0],"k":[],"yi":{"5-5":"Eksik se\u00e7tiniz: r\u00fck\u00fb da secde de namaz\u0131n par\u00e7as\u0131.","6-6":"Eksik se\u00e7tiniz: r\u00fck\u00fb da secde de namaz\u0131n par\u00e7as\u0131."},"ti":{"3":"Bir fiil tamamlanm\u0131yor. Bu s\u00f6z \u201cr\u00fck\u00fb ve secde edenler kim?\u201d sorusuna cevap veriyor.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}}],"sor":["Neyden temizlesinler?","\u00ab\u0627\u0644\u0639\u0627\u0643\u0650\u0641\u0650\u064a\u0646\u064e\u00bb ne demek?","Bu iki kelime neyin \u00e7o\u011fulu?","R\u00fck\u00fb ve secde edenler kim?"],"is":"\u00ab\u062c\u064e\u0645\u0652\u0639\u064f\u00bb","ip":{"\u062c\u064e\u0645\u0652\u0639\u064f \u0631\u0627\u0643\u0650\u0639\u064d \u0648\u064e\u0633\u0627\u062c\u0650\u062f\u064d \u0627\u0644\u0645\u064f\u0635\u064e\u0644\u0650\u0651\u064a\u0646\u064e":"Burada iki a\u00e7\u0131klama var: \u00f6nce kelimelerin tekili, sonra kimin kastedildi\u011fi.","\u0627\u0644\u0645\u064f\u0642\u0650\u064a\u0645\u0650\u064a\u0646\u064e":"Devam\u0131 var: nerede kald\u0131klar\u0131 da s\u00f6yleniyor."}},{"y":"A\u2019r\u00e2f 204, ba\u015f taraf\u0131","s":["a|\u0648\u064e\u0625\u0650\u0630\u0627|\u0642\u064f\u0631\u0650\u0626\u064e|\u0627\u0644\u0642\u064f\u0631\u0652\u0622\u0646\u064f|\u0641\u064e\u0627\u0633\u0652\u062a\u064e\u0645\u0650\u0639\u064f\u0648\u0627|\u0644\u064e\u0647\u064f|\u0648\u064e\u0623\u064e\u0646\u0652\u0635\u0650\u062a\u064f\u0648\u0627","\u0639\u064e\u0646\u0650 \u0627\u0644\u0643\u064e\u0644\u0627\u0645\u0650","a|\u0644\u064e\u0639\u064e\u0644\u064e\u0651\u0643\u064f\u0645\u0652|\u062a\u064f\u0631\u0652\u062d\u064e\u0645\u064f\u0648\u0646\u064e","\u0646\u064e\u0632\u064e\u0644\u064e\u062a\u0652 \u0641\u0650\u064a \u062a\u064e\u0631\u0652\u0643\u0650 \u0627\u0644\u0643\u064e\u0644\u0627\u0645\u0650 \u0641\u0650\u064a \u0627\u0644\u062e\u064f\u0637\u0652\u0628\u064e\u0629\u0650"],"c":[{"y":[6,6],"a":0,"et":"neyden","n":"T\u00fcmle\u00e7, neyi kesecekleri: konu\u015fmay\u0131","t":[4],"k":[],"yi":{"4-6":"Fazla se\u00e7tiniz: dinlemeyi de\u011fil, yaln\u0131z susmay\u0131 tamaml\u0131yor.","4-4":"Buras\u0131 de\u011fil: dinlemeyi de\u011fil, susmay\u0131 tamaml\u0131yor."},"ti":{"0":"\u00ab\u0623\u064e\u0646\u0652\u0635\u0650\u062a\u064f\u0648\u0627\u00bb \u201csusun\u201d demek. Bu s\u00f6z neyi keseceklerini s\u00f6yl\u00fcyor.","1":"Ayetteki bir isim a\u00e7\u0131klanm\u0131yor. Bu s\u00f6z \u201cneyden?\u201d sorusuna cevap veriyor."}},{"y":0,"a":5,"et":"sebeb-i n\u00fczul","n":"Sebeb-i n\u00fczul: hutbe s\u0131ras\u0131nda konu\u015fman\u0131n b\u0131rak\u0131lmas\u0131 hakk\u0131nda inmi\u015f","t":null,"k":[],"yi":{},"ti":{}}],"sor":["Neyi kesip dinlesinler?","Ayet ne hakk\u0131nda inmi\u015f?"],"is":"\u00ab\u0646\u064e\u0632\u064e\u0644\u064e\u062a\u0652 \u0641\u0650\u064a\u00bb","ip":{"\u0646\u064e\u0632\u064e\u0644\u064e\u062a\u0652 \u0641\u0650\u064a \u062a\u064e\u0631\u0652\u0643\u0650 \u0627\u0644\u0643\u064e\u0644\u0627\u0645\u0650":"Devam\u0131 var: nerede konu\u015fulmayaca\u011f\u0131 da s\u00f6yleniyor.","\u0641\u0650\u064a \u0627\u0644\u062e\u064f\u0637\u0652\u0628\u064e\u0629\u0650":"Daha \u00f6nce ba\u015fl\u0131yor: \u00f6nceki s\u00f6z\u00fc tamaml\u0131yor."}},{"y":"Bakara 285, ba\u015f taraf\u0131","s":["a|\u0622\u0645\u064e\u0646\u064e","\u0635\u064e\u062f\u064e\u0651\u0642\u064e","a|\u0627\u0644\u0631\u064e\u0651\u0633\u064f\u0648\u0644\u064f","\u0645\u064f\u062d\u064e\u0645\u064e\u0651\u062f\u064c \ufdfa","a|\u0628\u0650\u0645\u0627|\u0623\u064f\u0646\u0652\u0632\u0650\u0644\u064e|\u0625\u0650\u0644\u064e\u064a\u0652\u0647\u0650|\u0645\u0650\u0646\u0652|\u0631\u064e\u0628\u0650\u0651\u0647\u0650","\u0645\u0650\u0646\u064e \u0627\u0644\u0642\u064f\u0631\u0652\u0622\u0646\u0650","a|\u0648\u064e\u0627\u0644\u0645\u064f\u0624\u0652\u0645\u0650\u0646\u064f\u0648\u0646\u064e","\u0639\u064e\u0637\u0652\u0641\u064c \u0639\u064e\u0644\u064e\u064a\u0652\u0647\u0650","a|\u0643\u064f\u0644\u064c\u0651","\u062a\u064e\u0646\u0652\u0648\u0650\u064a\u0646\u064f\u0647\u064f \u0639\u0650\u0648\u064e\u0636\u064c \u0645\u0650\u0646\u064e \u0627\u0644\u0645\u064f\u0636\u0627\u0641\u0650 \u0625\u0650\u0644\u064e\u064a\u0652\u0647\u0650","a|\u0622\u0645\u064e\u0646\u064e|\u0628\u0650\u0627\u0644\u0644\u0647\u0650|\u0648\u064e\u0645\u064e\u0644\u0627\u0626\u0650\u0643\u064e\u062a\u0650\u0647\u0650|\u0648\u064e\u0643\u064f\u062a\u064f\u0628\u0650\u0647\u0650","\u0628\u0650\u0627\u0644\u062c\u064e\u0645\u0652\u0639\u0650 \u0648\u064e\u0627\u0644\u0625\u0650\u0641\u0652\u0631\u0627\u062f\u0650"],"c":[{"y":[1,1],"a":0,"et":"kelime anlam\u0131","n":"Kelime anlam\u0131: do\u011frulad\u0131, tasdik etti","t":[0],"k":[],"yi":{"10-10":"Buras\u0131 de\u011fil: a\u00e7\u0131klama, ard\u0131ndan geldi\u011fi kelimenin kar\u015f\u0131l\u0131\u011f\u0131."},"ti":{"3":"Fail ayette var: \u00ab\u0627\u0644\u0631\u064e\u0651\u0633\u064f\u0648\u0644\u064f\u00bb. Bu s\u00f6z fiilin kar\u015f\u0131l\u0131\u011f\u0131.","1":"Bir ki\u015fi ya da \u015fey g\u00f6sterilmiyor, fiilin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}},{"y":[2,2],"a":0,"et":"kim","n":"Kimin kastedildi\u011fi: Hz. Muhammed","t":[1],"k":[],"yi":{},"ti":{"0":"\u00ab\u0627\u0644\u0631\u064e\u0651\u0633\u064f\u0648\u0644\u00bb el\u00e7i demek. M\u00fcfessir bu el\u00e7inin kim oldu\u011funu s\u00f6yl\u00fcyor.","3":"Fail ayette var: \u00ab\u0627\u0644\u0631\u064e\u0651\u0633\u064f\u0648\u0644\u064f\u00bb. M\u00fcfessir onun kim oldu\u011funu s\u00f6yl\u00fcyor.","2":"Peygamber\u2019e seslenilmiyor, ondan s\u00f6z ediliyor.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}},{"y":[3,7],"a":0,"et":"ne","n":"Neyin kastedildi\u011fi: Kur\u2019an","t":[1],"k":[[3,3],[3,4],[3,5],[4,5],[4,7]],"yi":{},"ti":{"0":"\u201cOna indirilen\u201d s\u00f6z\u00fcyle neyin kastedildi\u011fi s\u00f6yleniyor.","4":"Neye inand\u0131\u011f\u0131 ayette var: \u201cona indirilene\u201d. M\u00fcfessir onun ne oldu\u011funu s\u00f6yl\u00fcyor.","6":"Yaln\u0131z bir kelimenin kar\u015f\u0131l\u0131\u011f\u0131 veriliyor."}},{"y":[8,8],"a":2,"et":"nahiv","n":"C\u00fcmledeki g\u00f6revi: \u00ab\u0627\u0644\u0631\u064e\u0651\u0633\u064f\u0648\u0644\u064f\u00bb kelimesine at\u0131f","t":null,"k":[],"yi":{},"ti":{}},{"y":[9,9],"a":2,"et":"nahiv","n":"C\u00fcmledeki g\u00f6revi: tenvini d\u00fc\u015fen muz\u00e2fun ileyhin yerini tutuyor, \u201chepsi\u201d","t":null,"k":[],"yi":{},"ti":{}},{"y":[13,13],"a":1,"et":"k\u0131raat","n":"K\u0131raat: \u00e7o\u011ful \u00ab\u0643\u064f\u062a\u064f\u0628\u0650\u0647\u0650\u00bb ve tekil \u00ab\u0643\u0650\u062a\u0627\u0628\u0650\u0647\u0650\u00bb","t":null,"k":[],"yi":{"12-13":"Fazla se\u00e7tiniz: tek bir kelimenin okunu\u015fu anlat\u0131l\u0131yor.","10-13":"Fazla se\u00e7tiniz: tek bir kelimenin okunu\u015fu anlat\u0131l\u0131yor.","12-12":"Buras\u0131 de\u011fil: a\u00e7\u0131klama, ard\u0131ndan geldi\u011fi kelimenin okunu\u015fu."},"ti":{}}],"sor":["\u00ab\u0622\u0645\u064e\u0646\u064e\u00bb ne demek?","\u201cEl\u00e7i\u201d kim?","Ona indirilen ne?","\u00ab\u0627\u0644\u0645\u064f\u0624\u0652\u0645\u0650\u0646\u064f\u0648\u0646\u064e\u00bb c\u00fcmlede neye ba\u011fl\u0131?","\u00ab\u0643\u064f\u0644\u064c\u0651\u00bb kelimesinin tenvini neyin yerinde?","Nas\u0131l okunuyor?"],"ip":{"\u062a\u064e\u0646\u0652\u0648\u0650\u064a\u0646\u064f\u0647\u064f":"Devam\u0131 var: tenvinin neyin yerinde oldu\u011fu s\u00f6yleniyor.","\u0628\u0650\u0627\u0644\u062c\u064e\u0645\u0652\u0639\u0650":"Devam\u0131 var: \u00f6b\u00fcr okuyu\u015f da s\u00f6yleniyor.","\u0648\u064e\u0627\u0644\u0625\u0650\u0641\u0652\u0631\u0627\u062f\u0650":"Daha \u00f6nce ba\u015fl\u0131yor: iki okuyu\u015f birlikte s\u00f6yleniyor."}}]</script>
+<script>
+{
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kutu=t=>esc(t).replace(/\[\[/g,'<mark>').replace(/\]\]/g,'</mark>').replace(/﴿/g,'<b>﴿').replace(/﴾/g,'﴾</b>');
+const arin=x=>'«<span class="arin" lang="ar" dir="rtl">'+x+'</span>»';
+const tr=t=>esc(t).replace(/«([^»]*)»/g,(m,x)=>/[\u0600-\u06ff]/.test(x)?arin(x):m);
+const im=ok=>'<svg class="im'+(ok?'':' ko')+'" viewBox="0 0 24 24" role="img" aria-label="'+(ok?'doğru':'yanlış')+'"><circle cx="12" cy="12" r="12"/><path d="'+(ok?'M6.6 12.4l3.7 3.7 7.1-7.7':'M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6')+'"/></svg>';
+const A=['Anlamla ilgili','Kıraat','Nahiv','Sarf','İllet','Sebeb-i nüzul'],AK=['anlam','kıraat','nahiv','sarf','illet','sebeb-i nüzul'];
+const NE=['Ne demek, kim, kime, neyi, ne zaman, nerede…','Kelimenin nasıl okunduğu','Kelimenin cümledeki görevi: hâl, bedel, haber…','Kelimenin kökü, kalıbı, çoğulu','Sebebi, gerekçesi','Ayetin hangi olay üzerine indiği'];
+const TUR=['Kelimenin anlamını','Kimin ya da neyin kastedildiğini','Kime seslenildiğini (muhatap)','Fiilin failini','Fiilin tümlecini (neyi, kime, neyle, neyden)','Zamanını ya da mekânını','Cümlenin anlamını'];
+const BI=['','i','si','ü','ü','i','sı','si','i','u'],ON=['','u','si','u','ı','si','ı','i','i','ı'],ekli=n=>n?n+'’'+(n%10?BI[n%10]:ON[n/10%10]):'hiçbiri';
+const BE=['','inde','sinde','ünde','ünde','inde','sında','sinde','inde','unda'],OE=['','unda','sinde','unda','ında','sinde','ında','inde','inde','ında'];
+/* sonuç cümlesi: yn yanlışlı, n toplam açıklama */
+const sonuc=(yn,n)=>yn?n+' açıklamanın '+yn+'’'+(yn%10?BE[yn%10]:OE[yn/10%10])+' yanlış yaptınız.':'Hepsi doğru, hiç yanlışınız yok.';
+const KIS={'kelime anlamı':'anlamı','cümle anlamı':'anlamı','fail, kime':'fail','kim, neyle':'kim','ne zaman':'zaman','sebeb-i nüzul':'nüzul'};
+const bos=()=>({G:[],adim:0,alt:0,e:0,dene:0,hata:0,k:0,rk:0,y:[]});
+function kelimeler(T){let n=0;const W=[],D=[],P=[];T.s.forEach(p=>{if(p.startsWith('a|'))W.push(...p.slice(2).split('|'));else{const L=p.split(' ');D.push({a:n,b:n+L.length-1});P.push(...L);n+=L.length}});return{W,D,P}}
+const yerAdi=(W,y)=>y&&!(y[0]===1&&y[1]===W.length&&W.length>2)?arin(W.slice(y[0]-1,y[1]).join(' ')):'ayetin tamamı';
+const yerYaz=(W,c)=>yerAdi(W,c.y)+(c.yb?' '+c.yb:'');
+const yanlisli=S=>new Set(S.y.map(y=>y.i)).size;
+/* ilk n açıklamanın çözümü; S verilirse başına doğru/yanlış işareti konur */
+function satirlar(T,n,S){const {W,D,P}=kelimeler(T);return T.c.slice(0,n).map((c,i)=>'<li>'+(S?im(!S.y.some(y=>y.i===i)):'')+arin(P.slice(D[i].a,D[i].b+1).join(' '))+'<br><small>Yeri:</small> '+yerYaz(W,c)+' <span class="ne">'+tr(c.n)+'</span>'+(c.ak?'<br><small>Kalem: '+c.ak.map(x=>AK[x]).join(' ya da ')+'</small>':'')+'</li>').join('')}
+/* yanlış yapılan açıklamalar: öğrencinin dediği ve doğrusu */
+function yanlisListe(T,S){
+const {W,D,P}=kelimeler(T),sz=(a,b)=>arin(P.slice(a,b+1).join(' ')),g={};
+S.y.forEach(y=>(g[y.i]=g[y.i]||[]).push(y));
+return Object.keys(g).map(Number).sort((a,b)=>a-b).map(i=>{const c=T.c[i],d=D[i];
+return '<li><p class="sz">'+sz(d.a,d.b)+'</p><dl>'+g[i].sort((a,b)=>a.t-b.t).map(y=>{
+const [ad,ya,dg]=y.t===0?['Boyama',y.d==='bol'?'Bunu böldünüz':y.d==='birles'?'Yanındaki sözle birleştirdiniz':'Yalnız '+sz(y.d[0],y.d[1])+' kısmını boyadınız',y.d==='birles'?'Kendi başına bir açıklama':'Tamamı tek açıklama']
+:y.t===1?['Kalem',A[y.d],(c.ak||[c.a]).map(x=>A[x]).join(' ya da ')]
+:y.t===2?['Boyama','Boyamadınız','Bu da bir açıklama']
+:y.t===3?['Ayetteki yeri',yerAdi(W,y.d),yerYaz(W,c)]
+:['Neyi açıkladığı',TUR[y.d],tr(c.n)];
+return '<div><dt>'+ad+'</dt><dd class="ya">'+im(0)+'<span>'+ya+'</span></dd><dd class="dg">'+im(1)+'<span>'+dg+'</span></dd></div>'}).join('')+'</dl></li>'}).join('');
+}
+function motor(T,S,u){
+const {W,D}=kelimeler(T),ar=u.ar,kal=u.kal,sec=u.sec,acik=u.acik;
+let bas=-1,son=-1,klavye=false,yes=0,w=0,n=0,q=0,px=0,py=0,ilk=0;
+const say=()=>u.sayac?u.sayac(S.G.length):u.soyle(null,S.G.length?S.G.length+' açıklama boyadınız.':''),gor=(...L)=>u.gor&&u.gor(...L);
+ar.innerHTML=T.s.map(p=>{
+if(p.startsWith('a|')){q++;const L=p.slice(2).split('|');return '<span class="p">'+L.map((x,i)=>'<span class="nw">'+(i?'':'﴿')+'<span class="w" data-q="'+q+'" data-n="'+(w++)+'">'+x+'</span>'+(i<L.length-1?'':'﴾')+'</span>').join(' ')+'</span>'}
+return p.split(' ').map(x=>'<span class="t" data-q="'+q+'" data-n="'+(n++)+'">'+x+'</span>').join(' ')}).join(' ');
+const K=[...ar.querySelectorAll('.t')],Y=[...ar.querySelectorAll('.w')],soz=(a,b)=>K.slice(a,b+1).map(x=>x.textContent).join(' '),kes=(d,g)=>!(d.b<g.a||d.a>g.b);
+const ekle=(a,b)=>[...S.G.flatMap(g=>!kes({a,b},g)?[g]:[g.a<a?{...g,b:a-1,d:''}:0,g.b>b?{...g,a:b+1,d:''}:0].filter(Boolean)),{a,b,c:S.k,d:''}].sort((x,z)=>x.a-z.a);
+const yerde=()=>S.adim===1&&!S.alt,odak=(L,v)=>L.forEach(x=>{if(v){x.tabIndex=0;x.setAttribute('role','button')}else{x.removeAttribute('tabindex');x.removeAttribute('role')}});
+const uy=(i,k)=>(T.c[i].ak||[T.c[i].a]).includes(k),kaydet=()=>u.kaydet&&u.kaydet();
+function parca(L,a,b,c){for(let i=a;i<=b;i++){const x=L[i],s=i<b?L[i+1]:0;x.classList.add('b');x.style.setProperty('--c',c);x.style.setProperty('--g',(s&&s.dataset.q===x.dataset.q&&s.offsetTop===x.offsetTop?Math.max(0,x.getBoundingClientRect().left-s.getBoundingClientRect().right)+1:0)+'px')}}
+function boya(L){
+ar.querySelectorAll('.t .im').forEach(x=>x.remove());
+[...K,...Y].forEach(x=>{x.classList.remove('b');x.removeAttribute('data-e');x.style.removeProperty('--c');x.style.removeProperty('--g')});
+L.forEach(g=>{parca(K,g.a,g.b,g.c<0?'var(--bos)':'var(--k'+g.c+')');K[g.a].dataset.e=g.et||AK[g.c];if(g.d&&!S.adim&&!acik)K[g.a].insertAdjacentHTML('beforeend',im(g.d==='ok'))});
+const E=[...ar.querySelectorAll('.t[data-e]')],sm=x=>!!x.querySelector('.im'),z=u.oran?u.oran():1; /* yan yana kısa açıklamalarda etiketler çakışmasın */
+const dar=t=>E.some((x,i)=>{const y=E[i+1];return x.dataset.e===t&&y&&y.offsetTop===x.offsetTop&&t.length*6.1*z>x.getBoundingClientRect().right-y.getBoundingClientRect().right-(sm(x)?14:2)*z-(sm(y)?12:4)*z});
+const sol=ar.getBoundingClientRect().left+4,tasar=t=>E.some(x=>x.dataset.e===t&&x.getBoundingClientRect().right-(sm(x)?14:2)*z-t.length*6.1*z<sol); /* satır sonundaki kısa kelimede uzun etiket kutudan taşmasın */
+[...new Set(E.map(x=>x.dataset.e))].forEach(t=>{const k=KIS[t];if(dar(t)||k&&tasar(t))E.forEach(x=>{if(x.dataset.e===t)x.dataset.e=k||''});if(k&&dar(k))E.forEach(x=>{if(x.dataset.e===k)x.dataset.e=''})});
+}
+function goster(){
+const a=Math.min(bas,son),b=Math.max(bas,son);
+if(S.adim===0&&!acik)return boya(bas<0||(a===b&&S.G.some(g=>kes({a,b},g)))?S.G:ekle(a,b));
+boya(D.map((d,i)=>{const c=T.c[i],bit=acik||S.adim===2,k=acik||!S.rk?c.a:S.rk[i];return{...d,c:bit||i===S.e?k:-1,et:bit||i<S.e?c.et:AK[k]}}));
+if(acik||S.adim!==1)return;
+if(S.alt){const y=S.yr||T.c[S.e].y||[1,W.length];parca(Y,y[0]-1,y[1]-1,'var(--okb)')}
+else if(bas>=0)parca(Y,a,b,'var(--sec)');
+else if(yes)parca(Y,yes[0]-1,yes[1]-1,'var(--nob)');
+}
+function durum(){
+const x=S.G.filter(g=>g.d&&g.d!=='ok').map(g=>'<li>'+im(0)+arin(soz(g.a,g.b))+' '+g.d+'</li>');
+if(S.dene&&S.G.length&&D.some(d=>!S.G.some(g=>kes(d,g))))x.push('<li>'+im(0)+'Boyamadığınız açıklama kaldı.</li>');
+u.liste(x.length?'<ul class="cl">'+x.join('')+'</ul>':'');
+}
+function koy(){
+const a=Math.min(bas,son),b=Math.max(bas,son);bas=son=-1;klavye=false;
+if(yerde())return yerBak([a+1,b+1]);
+const g=a===b&&S.G.find(g=>kes({a,b},g));
+if(g){if(g.c!==S.k){g.c=S.k;g.d=''}else S.G=S.G.filter(x=>x!==g)}else S.G=ekle(a,b);
+goster();durum();say();kaydet();
+}
+function yakin(x,y){
+let en=son,d=1e9;const L=yerde()?Y:K,r=yerde()?'':K[bas].dataset.q;
+L.forEach(t=>{if(r&&t.dataset.q!==r)return;const k=t.getBoundingClientRect(),z=Math.max(k.left-x,0,x-k.right)+4*Math.max(k.top-y,0,y-k.bottom);if(z<d){d=z;en=+t.dataset.n}});
+return en;
+}
+function basla(){
+ar.className='ar boya';odak(K,1);odak(Y,0);sec.innerHTML='';
+u.sor('M\u00fcfessirin açıklamalarını bulup boyayın.');
+kal.innerHTML=A.map((x,i)=>'<button data-k="'+i+'" style="--c:var(--k'+i+')" aria-pressed="'+(i===S.k)+'"><span class="renk"></span>'+x+'</button>').join('');
+u.dugme('Kontrol et',kontrol);goster();durum();
+if(S.G.length)say();
+}
+function kontrol(){
+if(!S.G.length){u.soyle(null,'Önce en az bir açıklama boyayın.');return}
+let tam=0;const G=S.G;
+G.forEach(g=>{
+const i=D.findIndex(d=>d.a===g.a&&d.b===g.b),L=D.filter(d=>kes(d,g));
+g.d=i>=0?(uy(i,g.c)?'ok':'Sınırı doğru, açısı değil.'):tr(T.ip&&T.ip[soz(g.a,g.b)]||(L.length>1?'Burada birden çok açıklama var.':g.a===L[0].a?'Devamı var.':g.b===L[0].b?'Daha önce başlıyor.':'Daha önce başlıyor, daha sonra bitiyor.'));
+if(g.d==='ok')tam++});
+D.forEach((d,i)=>{
+if(S.y.some(y=>y.i===i))return;
+const L=G.filter(g=>kes(d,g)),t=L.find(g=>g.a===d.a&&g.b===d.b);
+if(t){if(!uy(i,t.c))S.y.push({i,t:1,d:t.c})}
+else if(!L.length)S.y.push({i,t:2});
+else S.y.push({i,t:0,d:L.some(g=>g.a<d.a||g.b>d.b)?'birles':L.length>1?'bol':[L[0].a,L[0].b]})});
+S.dene++;
+const n=D.length,ok=tam===n&&G.length===n;
+if(!ok&&S.dene<2){u.soyle(false,G.length+' açıklama boyadınız, '+(tam||G.length>1?ekli(tam)+' ':'')+'doğru'+(tam?'':' değil')+'. Düzeltip yeniden kontrol edin.');durum();goster();kaydet();gor([ar,u.liste()],[u.liste()]);return}
+u.liste('');S.adim=1;S.alt=S.e=S.hata=0;
+S.rk=D.map((d,i)=>{const g=G.find(x=>x.a===d.a&&x.b===d.b);return g&&uy(i,g.c)?g.c:T.c[i].a});
+u.soyle(ok,ok?n+' açıklama var.':'Doğrusu '+n+' açıklama, sınırları ve açıları metinde görünüyor.');
+neresi(true);kaydet();
+}
+const simdi=()=>{const d=D[S.e],z=K[d.a].dataset.q;return[K[d.a],K[d.b],...Y.filter(x=>x.dataset.q===z)]};
+const biten=()=>u.liste(S.e&&u.biten?'<ul class="cl">'+satirlar(T,S.e)+'</ul>':'');
+function neresi(f){
+kal.innerHTML=sec.innerHTML='';ar.className='ar yersor';odak(K,0);odak(Y,1);yes=0;goster();biten();
+u.sor('Boyalı açıklama ayetin neresiyle ilgili? Orayı boyayın.',f);u.dugme();gor([ar],simdi());
+}
+function yerBak(r){
+const c=T.c[S.e],y=c.y,es=(p,s)=>p&&s?p[0]===s[0]&&p[1]===s[1]:p===s;
+if(r&&r[0]===1&&r[1]===W.length&&!y)r=0;
+const ok=es(r,y)||c.k.some(z=>es(r,z));
+if(!ok&&!S.hata)S.y.push({i:S.e,t:3,d:r});
+if(!ok&&++S.hata<2){
+yes=r;goster();
+const m=r&&c.yi[r.join('-')]||(!y?'Yalnız burası değil.':r[0]>=y[0]&&r[1]<=y[1]?'Eksik seçtiniz.':r[0]<=y[0]&&r[1]>=y[1]?'Fazla seçtiniz.':r[1]<y[0]||r[0]>y[1]?'Burası değil.':'Bir kısmı tutuyor, sınırına bir daha bakın.');
+u.soyle(false,tr(m)+' Bir daha deneyin.');kaydet();return}
+S.hata=0;yes=0;S.yr=ok?r||[1,W.length]:0; /* kabul edilen başka yer seçildiyse onu göster */
+u.soyle(ok,(ok?'Yeri burası.':'Yeri: '+yerYaz(W,c)+'.')+(c.t?'':' '+tr(c.n)+'.'));
+if(c.t){S.alt=1;turSor(true)}else sonraki();
+kaydet();
+}
+function turSor(f){
+kal.innerHTML='';u.dugme();ar.className='ar';odak(K,0);odak(Y,0);goster();biten();
+{const d=D[S.e],L=K.slice(d.a,d.b+1).map(x=>x.textContent);u.sor(arin(L.length>4?L.slice(0,3).join(' ')+' …':L.join(' '))+' neyi açıklıyor?',f)}sec.innerHTML='';
+TUR.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.addEventListener('click',()=>{
+if(b.className)return;
+const c=T.c[S.e],ok=c.t.includes(i);
+if(!ok&&!S.hata)S.y.push({i:S.e,t:4,d:i});
+if(!ok&&++S.hata<2){b.className='no';b.insertAdjacentHTML('afterbegin',im(0));u.soyle(false,tr(c.ti[i]||'Bir daha düşünün.'));kaydet();return}
+S.hata=0;u.soyle(ok,tr(c.n)+'.');sonraki();kaydet()});sec.append(b)});
+gor([ar,sec],[...simdi(),sec],[sec]);
+}
+function sonraki(){S.alt=0;if(++S.e<D.length)return neresi(true);S.adim=2;bitir(true)}
+function bitir(f){kal.innerHTML=sec.innerHTML='';u.dugme();ar.className='ar';odak(K,0);odak(Y,0);goster();u.bitti(f)}
+function kay(){
+if(bas<0||klavye)return;
+const [a,b]=u.sinir?u.sinir():[0,innerHeight],d=py>b-34&&py>ilk+30?Math.min(10,(py-b+34)/5+2):py<a+34&&py<ilk-30?-Math.min(10,(a+34-py)/5+2):0;
+if(d){scrollBy(0,d);const n=yakin(px,py);if(n!==son){son=n;goster()}}
+requestAnimationFrame(kay);
+}
+ar.onpointerdown=v=>{const x=v.target.closest(yerde()?'.w':'.t');if(acik||!x||!(S.adim===0||yerde())||!v.isPrimary||v.button>0)return;v.preventDefault();klavye=false;bas=son=+x.dataset.n;try{ar.setPointerCapture(v.pointerId)}catch{}px=v.clientX;py=ilk=v.clientY;requestAnimationFrame(kay);goster()};
+ar.onpointermove=v=>{if(bas<0||klavye)return;px=v.clientX;py=v.clientY;const n=yakin(px,py);if(n!==son){son=n;goster()}};
+ar.onpointerup=()=>{if(bas>=0&&!klavye)koy()};
+ar.onpointercancel=()=>{if(bas>=0&&!klavye){bas=son=-1;goster()}};
+ar.addEventListener('touchmove',v=>{if(bas>=0)v.preventDefault()},{passive:false});
+ar.onkeydown=v=>{const x=v.target.closest(yerde()?'.w':'.t');if(acik||!x||!(S.adim===0||yerde()))return;
+if(v.key==='Escape'){bas=son=-1;klavye=false;goster()}
+if(v.key!=='Enter'&&v.key!==' ')return;v.preventDefault();
+if(bas<0){bas=son=+x.dataset.n;klavye=true;goster()}else koy()};
+ar.addEventListener('focusin',v=>{const x=v.target.closest(yerde()?'.w':'.t');if(!klavye||!x||(!yerde()&&x.dataset.q!==K[bas].dataset.q))return;son=+x.dataset.n;goster()});
+kal.onclick=v=>{const b=v.target.closest('button');if(!b)return;S.k=+b.dataset.k;kal.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+if(acik||S.adim===2)bitir();else if(S.adim===1)(S.alt?turSor:neresi)();else basla();
+return{goster};
+}
+
+/* Sınıf ekranı: bir örnek bütün ekranı kaplar, cevap ilerledikçe açılır. motor.js’den sonra yüklenir.
+   sinif(L): L sorulu metinler (T.sor); döndürdüğü ac(i,tam) i. örneği açar, tam verilirse tam ekran ister.
+   sinif(L,true): sayfanın kendisi sınıf ekranıdır, hep açık durur, “Kapat” yerine “Tam ekran” düğmesi olur.
+   İki biçim: 0 adım adım (boş metin, sonra her açıklamanın önce sözü, sonra sorusu ve cevabı), 1 kalemle (öğrencinin evde yaptığı alıştırma) */
+function sinif(L,tek){
+const el=document.createElement('div');el.id='sinif';el.hidden=true;
+Object.entries(tek?{role:'main'}:{role:'dialog','aria-modal':'true','aria-label':'Sınıf ekranı'}).forEach(([a,b])=>el.setAttribute(a,b));
+el.innerHTML='<header><b class="ad"></b><span class="rk"><i>ayet</i> · t\u0065fsir</span><div class="kip" role="group" aria-label="Biçim"><button data-m="0">Adım adım</button><button data-m="1">Kalemle çöz</button></div><button class="kapat">'+(tek?'Tam ekran':'Kapat')+'</button></header>'
++'<div class="orta cz"><div class="ar" lang="ar"></div><div class="alan"><p class="ask" tabindex="-1" aria-live="polite"></p><p class="cev"></p><p class="geri" aria-live="polite" aria-atomic="true"></p><div class="arac"><div class="kal" role="group" aria-label="Kalemler"></div><div class="dug"></div></div><div class="sec"></div><div class="liste"></div></div></div>'
++'<footer><button class="once">Geri</button><nav aria-label="Örnekler">'+L.map((T,n)=>'<button data-i="'+n+'" aria-label="'+(n+1)+'. örnek, '+esc(T.y)+'">'+(n+1)+'</button>').join('')+'</nav><button class="ileri ana"></button></footer>';
+document.body.append(el);
+const $s=c=>el.querySelector(c),ar=$s('.ar'),orta=$s('.orta'),ask=$s('.ask'),cv=$s('.cev'),fb=$s('.geri'),kal=$s('.kal'),dug=$s('.dug'),sec=$s('.sec'),li=$s('.liste'),ile=$s('.ileri'),once=$s('.once');
+let i=0,ad=0,kip=0,f=40,tam=false,m,acan; /* ad: 0 boş metin, 2j+1 j. söz, 2j+2 onun sorusu ve cevabı; f yazı boyu */
+const adet=()=>2*L[i].c.length,SON=tek?'Başa dön':'Bitir';
+function boya(H,a,b,c,e){for(let q=a;q<=b;q++){const x=H[q],s=q<b?H[q+1]:0;x.classList.add('b');x.style.setProperty('--c',c);x.style.setProperty('--g',(s&&s.dataset.q===x.dataset.q&&s.offsetTop===x.offsetTop?Math.max(0,x.getBoundingClientRect().left-s.getBoundingClientRect().right)+1:0)+'px')}if(e){const x=H[a];x.dataset.e=e;x.classList.toggle('sl',x.getBoundingClientRect().right-e.length*.24*f<ar.getBoundingClientRect().left)}}
+function adim(){
+const T=L[i],{W,D}=kelimeler(T),K=[...ar.querySelectorAll('.t')],Y=[...ar.querySelectorAll('.w')],j=Math.ceil(ad/2)-1,cev=ad>0&&ad%2===0,c=T.c[j],n=T.c.length;
+[...K,...Y].forEach(x=>{x.classList.remove('b','sl');x.removeAttribute('data-e')});
+D.forEach((d,q)=>{if(q>j)return;const k=q<j||cev;boya(K,d.a,d.b,k?'var(--k'+T.c[q].a+')':'var(--sec)',k&&AK[T.c[q].a])});
+if(cev)boya(Y,(c.y||[1])[0]-1,(c.y||[1,W.length])[1]-1,'var(--okb)',c.y?'yeri':'yeri: ayetin tamamı');
+ask.innerHTML=!ad?'M\u00fcfessir burada kaç şey söylüyor?':'<span class="say">'+(j+1)+'/'+n+'</span>'+(cev?tr(T.sor[j]):'Bu söz ayetteki hangi soruya cevap veriyor?');
+const alt=cev?[c.ak&&'Kalem: '+c.ak.map(x=>AK[x]).join(' ya da '),ad===adet()&&T.is&&'İşaret: '+tr(T.is)].filter(Boolean):[];
+cv.innerHTML=cev?tr(c.n)+(alt.length?'<small>'+alt.join(' · ')+'</small>':''):'';
+ile.textContent=!ad?'İlk açıklama':!cev?'Cevabı göster':ad<adet()?'Sıradaki açıklama':i<L.length-1?'Sonraki örnek':SON;
+once.disabled=!ad&&!i;
+}
+/* yazı, ekranın alta kalan soru ve cevaba yer bırakan en büyük boyuna çıkar */
+function sigdir(){
+const h=orta.clientHeight*(kip?.44:.655);let a=20,b=Math.min(130,ar.clientWidth*.088);
+while(b-a>.5){f=(a+b)/2;ar.style.fontSize=f+'px';if(ar.offsetHeight<=h)a=f;else b=f}
+f=Math.floor(a);ar.style.fontSize=f+'px';m.goster();if(!kip)adim();
+}
+function ciz(){
+const T=L[i];$s('.ad').textContent=T.y;el.classList.toggle('kalemle',!!kip);
+el.querySelectorAll('nav button').forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+el.querySelectorAll('.kip button').forEach((b,n)=>b.setAttribute('aria-pressed',n===kip));
+[ask,cv,fb,kal,dug,sec,li].forEach(x=>x.innerHTML='');fb.hidden=false;orta.scrollTop=0;
+if(kip){ile.textContent=i<L.length-1?'Sonraki örnek':SON;once.disabled=!i}
+const S=bos();
+m=motor(T,S,{acik:!kip,ar,kal,sec,oran:()=>f/27.5,sinir:()=>[-1e6,1e6],
+sor(x,o){ask.innerHTML=x;if(o)ask.focus({preventScroll:true})},
+soyle(ok,x){fb.innerHTML=ok===null?x:im(ok)+'<b>'+(ok?'Doğru.':'Olmadı.')+'</b> '+x},
+dugme(x,g){dug.innerHTML='';if(x){const b=document.createElement('button');b.textContent=x;b.className='ana';b.addEventListener('click',g);dug.append(b)}},
+liste(x){if(x!==undefined)li.innerHTML=x;return li},
+bitti(){if(!kip)return;const y=yanlisli(S);ask.textContent=sonuc(y,T.c.length);ask.focus({preventScroll:true});fb.hidden=true;li.innerHTML='<ul class="cl">'+satirlar(T,T.c.length,S)+'</ul>'}});
+sigdir();
+}
+const git=(n,a=0)=>{i=n;ad=a;ciz()};
+function ileri(){if(!kip&&ad<adet()){ad++;adim()}else if(i<L.length-1)git(i+1);else if(tek)git(0);else kapat()}
+function geri(){if(!kip&&ad){ad--;adim()}else if(i){i--;ad=kip?0:adet();ciz()}}
+function ac(n,istek){
+acan=document.activeElement;[...document.body.children].forEach(x=>{if(x!==el&&x.tagName!=='SCRIPT')x.inert=true});
+el.hidden=false;document.documentElement.style.overflow='hidden';kip=0;git(n);ile.focus({preventScroll:true});
+if(istek)try{el.requestFullscreen?.().then(()=>{tam=true},()=>{})}catch{}
+}
+function ekranTam(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch{}}
+function kapat(){
+if(tek)return ekranTam();
+if(el.hidden)return;el.hidden=true;tam=false;document.documentElement.style.overflow='';[...document.body.children].forEach(x=>x.inert=false);
+if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+const k=document.getElementById('ogret-'+(i+1));if(k)k.scrollIntoView({block:'start'});acan?.focus?.({preventScroll:true});
+}
+document.addEventListener('fullscreenchange',()=>{if(tek)$s('.kapat').textContent=document.fullscreenElement?'Tam ekrandan çık':'Tam ekran';else if(!document.fullscreenElement&&tam)kapat()});
+el.addEventListener('click',v=>{
+const b=v.target.closest('button');
+if(!b){if(!kip&&v.target.closest('.orta')&&!v.target.closest('a'))ileri();return}
+if(b===ile)ileri();else if(b===once)geri();else if(b.className==='kapat'){kapat();if(!tek)return}
+else if(b.dataset.i)git(+b.dataset.i);else if(b.dataset.m){kip=+b.dataset.m;ad=0;ciz();return}else return;
+if(v.detail&&!el.hidden&&!kip)ile.focus({preventScroll:true}); /* fareyle basınca boşluk tuşu yine ilerletsin */
+});
+document.addEventListener('keydown',v=>{
+if(el.hidden||v.altKey||v.ctrlKey||v.metaKey)return;const k=v.key,d=v.target.closest?.('button');
+if(k==='Escape'){if(!tek&&!v.target.closest?.('.t,.w'))kapat();return}
+if(k==='PageDown'||!kip&&(k==='ArrowRight'||k==='ArrowDown'||!d&&(k===' '||k==='Enter')))ileri();
+else if(k==='PageUp'||!kip&&(k==='ArrowLeft'||k==='ArrowUp'||k==='Backspace'))geri();
+else if(!kip&&k>='1'&&k<='9'&&L[k-1])git(k-1);
+else return;
+v.preventDefault();
+});
+const boyut=()=>{if(!el.hidden)sigdir()};addEventListener('resize',boyut);document.fonts?.ready.then(boyut);document.fonts?.addEventListener?.('loadingdone',boyut);
+const bak=()=>{const x=location.hash.match(tek?/^#(\d+)$/:/^#sinif(?:-(\d+))?$/);if(x||tek&&el.hidden)ac(Math.min(L.length,Math.max(1,+(x?.[1]||1)))-1)};bak();addEventListener('hashchange',bak);
+return ac;
+}
+
+sinif(JSON.parse(document.getElementById('veri').textContent),true);
+}
+</script>
+</body>
+</html>

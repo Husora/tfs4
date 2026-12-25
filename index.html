@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tefsir IV alıştırmaları</title>
-<meta name="description" content="Tefsir IV dersi haftalık alıştırmaları">
-<meta name="robots" content="noindex,nofollow">
+<title>Haftalık alıştırma</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#191c21,#eeece7);--soft:light-dark(#5a5f67,#a9aeb7);--line:light-dark(#dcdad3,#363c46);--box:light-dark(#f4f2ec,#21262e);--ayet:light-dark(#0b57a4,#8fc1f3);--sari:light-dark(#ffd23f,#d9a900);--mark:light-dark(#ffe487,#6b5300);--yes:#23753a;--kir:#b02a2a;
@@ -163,9 +162,9 @@ function boya(L){
 ar.querySelectorAll('.t .im').forEach(x=>x.remove());
 [...K,...Y].forEach(x=>{x.classList.remove('b');x.removeAttribute('data-e');x.style.removeProperty('--c');x.style.removeProperty('--g')});
 L.forEach(g=>{parca(K,g.a,g.b,g.c<0?'var(--bos)':'var(--k'+g.c+')');K[g.a].dataset.e=g.et||AK[g.c];if(g.d&&!S.adim&&!acik)K[g.a].insertAdjacentHTML('beforeend',im(g.d==='ok'))});
-const E=[...ar.querySelectorAll('.t[data-e]')],sm=x=>!!x.querySelector('.im'); /* yan yana kısa açıklamalarda etiketler çakışmasın */
-const dar=t=>E.some((x,i)=>{const y=E[i+1];return x.dataset.e===t&&y&&y.offsetTop===x.offsetTop&&t.length*6.1>x.getBoundingClientRect().right-y.getBoundingClientRect().right-(sm(x)?14:2)-(sm(y)?12:4)});
-const sol=ar.getBoundingClientRect().left+4,tasar=t=>E.some(x=>x.dataset.e===t&&x.getBoundingClientRect().right-(sm(x)?14:2)-t.length*6.1<sol); /* satır sonundaki kısa kelimede uzun etiket kutudan taşmasın */
+const E=[...ar.querySelectorAll('.t[data-e]')],sm=x=>!!x.querySelector('.im'),z=u.oran?u.oran():1; /* yan yana kısa açıklamalarda etiketler çakışmasın */
+const dar=t=>E.some((x,i)=>{const y=E[i+1];return x.dataset.e===t&&y&&y.offsetTop===x.offsetTop&&t.length*6.1*z>x.getBoundingClientRect().right-y.getBoundingClientRect().right-(sm(x)?14:2)*z-(sm(y)?12:4)*z});
+const sol=ar.getBoundingClientRect().left+4,tasar=t=>E.some(x=>x.dataset.e===t&&x.getBoundingClientRect().right-(sm(x)?14:2)*z-t.length*6.1*z<sol); /* satır sonundaki kısa kelimede uzun etiket kutudan taşmasın */
 [...new Set(E.map(x=>x.dataset.e))].forEach(t=>{const k=KIS[t];if(dar(t)||k&&tasar(t))E.forEach(x=>{if(x.dataset.e===t)x.dataset.e=k||''});if(k&&dar(k))E.forEach(x=>{if(x.dataset.e===k)x.dataset.e=''})});
 }
 function goster(){
@@ -196,7 +195,7 @@ return en;
 }
 function basla(){
 ar.className='ar boya';odak(K,1);odak(Y,0);sec.innerHTML='';
-u.sor('Müfessirin açıklamalarını bulup boyayın.');
+u.sor('M\u00fcfessirin açıklamalarını bulup boyayın.');
 kal.innerHTML=A.map((x,i)=>'<button data-k="'+i+'" style="--c:var(--k'+i+')" aria-pressed="'+(i===S.k)+'"><span class="renk"></span>'+x+'</button>').join('');
 u.dugme('Kontrol et',kontrol);goster();durum();
 if(S.G.length)say();
@@ -361,8 +360,8 @@ const o=coz(m,1,ek);O.push(o);b=ekle(b,{...m,o})}
 return{...b,h,son,q:b.k?[]:O,c:b.k?O:[],im:ozet(JSON.stringify(O.map(o=>b.k?o.s:[o.b,o.s,o.o,o.d])))}}catch{return null}}
 /* önceden doldurulmuş form bağlantısı: 12345, bölüm, sonuç ve kod yer tutucudur */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScD5bCT2O1YGF5zZ8fRchgHFC-v2s8c78FTy4AGkbe89dWnbA/viewform?usp=pp_url&entry.1883781740=12345&entry.1384824097=b%C3%B6l%C3%BCm&entry.1492264915=sonu%C3%A7&entry.781290863=kod';
-const NO='tefsir4-numara';let no='';try{no=localStorage.getItem(NO)||''}catch{}if(!/^\d{5}$/.test(no))no='';
-const YER='tefsir4-ogrenci',kod=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>'BCDFGHJKLMNPRSTVYZ23456789'[x%26]).join('');
+const NO='t\u0065fsir4-numara';let no='';try{no=localStorage.getItem(NO)||''}catch{}if(!/^\d{5}$/.test(no))no='';
+const YER='t\u0065fsir4-ogrenci',kod=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>'BCDFGHJKLMNPRSTVYZ23456789'[x%26]).join('');
 /* son bağlantıdaki son gün, n kaçıncı deneme, bas başlama anı, sn ilk denemenin süresi, ilk "Baştan çöz"den önceki ilk denemenin izi */
 const yeni=b=>({im:b.im,i:0,q:b.q.map(()=>-1),c:b.c.map(bos),kod:kod(),gon:0,son:0,n:1,bas:0,sn:0,ilk:''});
 /* Forma giden kod: <5 harf>-<deneme>-<saniye>-<ilk denemenin cevapları>-<son günün dört harfi>. Testte her soruda seçilen şık (ABCD).
@@ -379,7 +378,7 @@ const bol=()=>bolH(location.hash.slice(1)),adim=b=>b.q.length+b.c.length;
 function altCiz(){alt.hidden=!fb.innerHTML&&!$('kalalt').innerHTML&&ana.hidden}
 function bildir(ok,x){alt.className=ok===null?'':ok?'ok':'no';fb.innerHTML=!x?'':ok===null?x:im(ok)+'<b>'+(ok?'Doğru.':'Olmadı.')+'</b> '+x;altCiz()}
 function dugme(x,g,kapali){ana.hidden=!x;ana.textContent=x||'';ana.onclick=g||null;ana.disabled=!!kapali;altCiz()}
-const kutular=q=>q.b.map((b,j)=>'<div class="satir"><b>'+esc(b[0])+'</b>'+(b[1].includes('﴿')&&!j?'<span><i>ayet</i> · tefsir</span>':'')+'</div><div class="ar" lang="ar">'+kutu(b[1])+'</div>').join('');
+const kutular=q=>q.b.map((b,j)=>'<div class="satir"><b>'+esc(b[0])+'</b>'+(b[1].includes('﴿')&&!j?'<span><i>ayet</i> · t\u0065fsir</span>':'')+'</div><div class="ar" lang="ar">'+kutu(b[1])+'</div>').join('');
 /* ---- ekranlar ---- */
 function kapak(){
 const y=[];let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
@@ -390,7 +389,7 @@ const ac=Object.keys(st.b).map(bolH).sort((a,b)=>b.i-a.i||b.j-a.j||a.k-b.k),son=
 const sure=(b,x)=>!x.son||x.i>=adim(b)&&x.gon&&!eksik(b,x)?'':x.son<gunu(Date.now())?', süresi doldu':', son gün '+gunAd(x.son).replace(/ /g,'\u00a0');
 const sira=(b,uzun)=>{const x=st.b[b.h],n=adim(b),bit=x.i>=n;return '<button data-h="'+b.h+'"><b>'+(uzun?b.a:b.ad)+'</b><span>'+(uzun?b.ad+'. ':'')+(bit?(eksik(b,x)?'<i>Baştan çözmeniz gerekiyor</i>':x.gon?'Bitti':'<i>Bitti, sonucu göndermediniz</i>'):x.i?'Kaldığınız yer: '+(x.i+1)+'/'+n:(b.q.length?b.q.length+' soru':b.c.length+' metin'))+sure(b,x)+'</span>'+(bit&&x.gon&&!eksik(b,x)?im(1):'<svg class="ok1" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>')+'</button>'};
 const eski=ac.filter(b=>b.a!==son.a); /* son ders üstte, içinde önce test */
-ic.innerHTML='<section class="kapak"><svg viewBox="0 0 400 330" preserveAspectRatio="xMaxYMin slice" fill="#fff" aria-hidden="true">'+y.join('')+'</svg><p class="ayet" lang="ar">'+V[son?son.M[0].x:0].ay.replace('[[','<mark>').replace(']]','</mark>')+'</p><h1 tabindex="-1"'+(son&&son.a.length>21?' class="uz"':'')+'>'+(son?son.a:'Tefsir IV')+'</h1><p>'+(son?'Tefsir IV':'Haftalık alıştırma')+'</p></section>'
+ic.innerHTML='<section class="kapak"><svg viewBox="0 0 400 330" preserveAspectRatio="xMaxYMin slice" fill="#fff" aria-hidden="true">'+y.join('')+'</svg><p class="ayet" lang="ar">'+V[son?son.M[0].x:0].ay.replace('[[','<mark>').replace(']]','</mark>')+'</p><h1 tabindex="-1"'+(son&&son.a.length>21?' class="uz"':'')+'>'+(son?son.a+'</h1><p>Haftalık alıştırma</p>':'Haftalık alıştırma</h1>')+'</section>'
 +(location.hash.length>1?'<p class="yok" role="alert">Bu bağlantı açılmadı. Hocanızın gruba attığı bağlantıya dokunun. Adresin bir harfi bile değişirse açılmaz.</p>':'')
 +(son?'<div class="bols">'+ac.filter(b=>b.a===son.a).map(b=>sira(b)).join('')+'</div>':location.hash.length>1?'':'<p class="dip">Hocanızın gruba attığı bağlantıya dokunun, alıştırma oradan açılır.</p>')
 +(eski.length?'<h2 class="onc">Önceki dersler</h2><div class="bols">'+eski.map(b=>sira(b,1)).join('')+'</div>':'');
@@ -402,7 +401,7 @@ ic.innerHTML=kutular(q)+(q.m?'<ol class="st">'+q.m.map(t=>'<li>'+tr(t)+'</li>').
 if(bit){bildir(s===q.d,tr(q.x));dugme('Devam',ileri)}
 }
 function tanit(b,x){
-ic.innerHTML='<div class="tan"><h1 tabindex="-1">Çözümleme</h1><p>Müfessir nereyi, hangi açıdan açıklıyor?</p><div class="cerc" aria-hidden="true"><div class="satir"><b>Örnek: Bakara 201</b><span><i>ayet</i> · tefsir</span></div><div class="ar" lang="ar"><b>﴿وَفِي الآخِرَةِ <span class="dy">حَسَنَةً</span>﴾</b> <span class="db">هِيَ الجَنَّةُ<i></i></span></div><div class="kal">'+[0,1,2].map(i=>'<button tabindex="-1" style="--c:var(--k'+i+')">'+A[i]+'</button>').join('')+'</div></div><ol><li><b>1</b>Açıklama hangi açıdansa o kalemi seçin.</li><li><b>2</b>Açıklamayı baştan sona boyayın. Tek kelimeyse dokunun.</li><li><b>3</b>Ayetteki yerini boyayın, neyi açıkladığını seçin.</li></ol><h2 class="ask">Kalemler</h2><dl>'+A.map((a,i)=>'<div><dt style="--c:var(--k'+i+')">'+a+'</dt><dd>'+NE[i]+'</dd></div>').join('')+'</dl></div>';
+ic.innerHTML='<div class="tan"><h1 tabindex="-1">Çözümleme</h1><p>M\u00fcfessir nereyi, hangi açıdan açıklıyor?</p><div class="cerc" aria-hidden="true"><div class="satir"><b>Örnek: Bakara 201</b><span><i>ayet</i> · t\u0065fsir</span></div><div class="ar" lang="ar"><b>﴿وَفِي الآخِرَةِ <span class="dy">حَسَنَةً</span>﴾</b> <span class="db">هِيَ الجَنَّةُ<i></i></span></div><div class="kal">'+[0,1,2].map(i=>'<button tabindex="-1" style="--c:var(--k'+i+')">'+A[i]+'</button>').join('')+'</div></div><ol><li><b>1</b>Açıklama hangi açıdansa o kalemi seçin.</li><li><b>2</b>Açıklamayı baştan sona boyayın. Tek kelimeyse dokunun.</li><li><b>3</b>Ayetteki yerini boyayın, neyi açıkladığını seçin.</li></ol><h2 class="ask">Kalemler</h2><dl>'+A.map((a,i)=>'<div><dt style="--c:var(--k'+i+')">'+a+'</dt><dd>'+NE[i]+'</dd></div>').join('')+'</dl></div>';
 dugme(yardim?'Metne dön':'Başla',()=>{yardim=false;st.tan=1;kaydet();ciz()});
 }
 /* aday listelerinden ekrana sığan ilkini çubukların arasına getirir, hiçbiri sığmazsa sonuncunun başını */
@@ -413,7 +412,7 @@ if(!O.length)return;const o=O.find(o=>o[1]-o[0]<=t-u)||O.at(-1),d=o[0]<u||o[1]-o
 if(Math.abs(d)>2)scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
 function metinCiz(b,x){
 const k=x.i-b.q.length,T=b.c[k],S=x.c[k];
-ic.innerHTML='<div class="cz"><div class="satir"><span><b>'+esc(T.y)+'</b>'+(b.M[k].e?' · derste okunmadı':'')+'</span><span><i>ayet</i> · tefsir</span></div><div class="ar" lang="ar"></div><h2 class="ask" tabindex="-1"></h2><div class="kal" role="group" aria-label="Kalemler"></div><div class="sec"></div><div class="liste"></div></div>';
+ic.innerHTML='<div class="cz"><div class="satir"><span><b>'+esc(T.y)+'</b>'+(b.M[k].e?' · derste okunmadı':'')+'</span><span><i>ayet</i> · t\u0065fsir</span></div><div class="ar" lang="ar"></div><h2 class="ask" tabindex="-1"></h2><div class="kal" role="group" aria-label="Kalemler"></div><div class="sec"></div><div class="liste"></div></div>';
 const g=c=>ic.querySelector(c),ask=g('.ask'),genis=matchMedia('(min-width:700px) and (min-height:760px)').matches; /* dar ekranda kalemler alt çubukta */
 m=motor(T,S,{acik:false,biten:false,ar:g('.ar'),kal:genis?g('.kal'):$('kalalt'),sec:g('.sec'),kaydet,gor,sinir,
 sayac(n){bildir(null,'');ana.textContent=n?n+' açıklamayı kontrol et':'Kontrol et'},
@@ -455,7 +454,7 @@ location.href=u.href;
 function ileri(){const b=bol(),x=st.b[b.h];if(++x.i>=adim(b)&&x.bas&&!x.sn)x.sn=Math.min(9999,Math.ceil((Date.now()-x.bas)/1000));kaydet();ciz()}
 function ciz(){
 const b=bol();m=null;$('kalalt').innerHTML='';bildir(null,'');dugme();
-ust.hidden=!b;ic.className='';document.title=b?b.tam:'Tefsir IV alıştırmaları';
+ust.hidden=!b;ic.className='';document.title=b?b.tam:'Haftalık alıştırma';
 if(!b){kapak();scrollTo(0,0);return}
 const x=st.b[b.h]||(st.b[b.h]=yeni(b)),n=adim(b),metin=x.i>=b.q.length&&x.i<n;if(b.son>(x.son||0)){x.son=b.son;kaydet()}if(st.son!==b.h||!x.i&&!x.bas){st.son=b.h;if(!x.i&&!x.bas)x.bas=Date.now();kaydet()}
 ust.querySelector('i').style.width=100*Math.min(x.i,n)/n+'%';const pr=ust.querySelector('.yol');pr.setAttribute('aria-valuemax',n);pr.setAttribute('aria-valuenow',Math.min(x.i,n));
