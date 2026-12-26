@@ -89,7 +89,7 @@ const KIS={'kelime anlamı':'anlamı','cümle anlamı':'anlamı','fail, kime':'f
 const bos=()=>({G:[],adim:0,alt:0,e:0,dene:0,hata:0,k:0,rk:0,y:[]});
 function kelimeler(T){let n=0;const W=[],D=[],P=[];T.s.forEach(p=>{if(p.startsWith('a|'))W.push(...p.slice(2).split('|'));else{const L=p.split(' ');D.push({a:n,b:n+L.length-1});P.push(...L);n+=L.length}});return{W,D,P}}
 const yerAdi=(W,y)=>y&&!(y[0]===1&&y[1]===W.length&&W.length>2)?arin(W.slice(y[0]-1,y[1]).join(' ')):'ayetin tamamı';
-const yerYaz=(W,c)=>yerAdi(W,c.y)+(c.yb?' '+c.yb:'');
+const yerYaz=(W,c)=>yerAdi(W,c.y)+(c.yb?' '+tr(c.yb):'');
 const yanlisli=S=>new Set(S.y.map(y=>y.i)).size;
 /* ilk n açıklamanın çözümü; S verilirse başına doğru/yanlış işareti konur */
 function satirlar(T,n,S){const {W,D,P}=kelimeler(T);return T.c.slice(0,n).map((c,i)=>'<li>'+(S?im(!S.y.some(y=>y.i===i)):'')+arin(P.slice(D[i].a,D[i].b+1).join(' '))+'<br><small>Yeri:</small> '+yerYaz(W,c)+' <span class="ne">'+tr(c.n)+'</span>'+(c.ak?'<br><small>Kalem: '+c.ak.map(x=>AK[x]).join(' ya da ')+'</small>':'')+'</li>').join('')}
@@ -197,7 +197,7 @@ yes=r;goster();
 const m=r&&c.yi[r.join('-')]||(!y?'Yalnız burası değil.':r[0]>=y[0]&&r[1]<=y[1]?'Eksik seçtiniz.':r[0]<=y[0]&&r[1]>=y[1]?'Fazla seçtiniz.':r[1]<y[0]||r[0]>y[1]?'Burası değil.':'Bir kısmı tutuyor, sınırına bir daha bakın.');
 u.soyle(false,tr(m)+' Bir daha deneyin.');kaydet();return}
 S.hata=0;yes=0;S.yr=ok?r||[1,W.length]:0; /* kabul edilen başka yer seçildiyse onu göster */
-u.soyle(ok,(ok?'Yeri burası.':'Yeri: '+yerYaz(W,c)+'.')+(c.t?'':' '+tr(c.n)+'.'));
+u.soyle(ok,(!ok?'Yeri: '+yerYaz(W,c)+'.':es(r,y)?'Yeri burası.':'En uygun yeri: '+yerAdi(W,y)+'.')+(c.t?'':' '+tr(c.n)+'.'));
 if(c.t){S.alt=1;turSor(true)}else sonraki();
 kaydet();
 }
