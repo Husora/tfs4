@@ -105,6 +105,7 @@ button,input{font:inherit;color:inherit}button{background:none;border:1px solid 
 .form label{font-weight:600;display:block;margin:18px 0 6px}.form input{width:100%;height:58px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 16px;font-size:26px;letter-spacing:.18em}
 .form .git{margin-top:14px}.form .ym{margin-top:12px}
 .uy{background:var(--mark);border-radius:14px;padding:12px 16px 4px;margin:-6px 0 20px;line-height:1.4}.uy .ince{color:inherit;margin:0 22px 0 0}
+.nu{margin:2px 0 0}.nu .ince{margin:0 0 0 14px}#fb .nu b{font-size:inherit}
 @media(max-width:400px){.ar{font-size:25px;padding-inline:18px}}
 </style>
 <footer id="alt" hidden><div id="fb" role="status"></div><div id="kalalt" class="kal" role="group" aria-label="Kalemler"></div><button id="ana" hidden></button></footer>
@@ -364,7 +365,8 @@ const NO='t\u0065fsir4-numara';let no='';try{no=localStorage.getItem(NO)||''}cat
 const YER='t\u0065fsir4-ogrenci',kod=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>'BCDFGHJKLMNPRSTVYZ23456789'[x%26]).join('');
 /* son bağlantıdaki son gün, n kaçıncı deneme, bas başlama anı, sn ilk denemenin süresi, ilk "Baştan çöz"den önceki ilk denemenin izi */
 const yeni=b=>({im:b.im,i:0,q:b.q.map(()=>-1),c:b.c.map(bos),kod:kod(),gon:0,son:0,n:1,bas:0,sn:0,ilk:''});
-/* Forma giden kod: <5 harf>-<deneme>-<saniye>-<ilk denemenin cevapları>-<son günün dört harfi>. Testte her soruda seçilen şık (ABCD).
+/* Forma giden kod: <5 harf>-<deneme>-<saniye>-<ilk denemenin cevapları>~<gönderilen denemenin cevapları>-<son günün dört harfi>. ~ ve sonrası yalnız ikinci
+   denemeden başlayarak yazılır. Beş harf bölümün bütün denemelerinde aynıdır. Testte her soruda seçilen şık (ABCD).
    Çözümlemede metinler / ile, açıklamalar . ile ayrılır: 0 yanlışsız, X boyamadı, S1 böldü, S2 yanındakiyle birleştirdi, S3 bir kısmını boyadı,
    K<kalem> yanlış kalem, Y<ilk>:<son> yanlış yer (Y0 ayetin tamamı), T<tür> yanlış tür. Hoca sayfasındaki sonuc.js aynı biçimi okur. */
 const SI={bol:1,birles:2},cevap=(b,x)=>b.q.length?x.q.map(s=>'ABCD'[s]).join(''):x.c.map((S,k)=>b.c[k].c.map((_,i)=>S.y.filter(y=>y.i===i).map(y=>y.t===0?'S'+(SI[y.d]||3):y.t===1?'K'+y.d:y.t===2?'X':y.t===3?'Y'+(y.d?y.d.join(':'):0):'T'+y.d).join('')||'0').join('.')).join('/');
@@ -430,14 +432,16 @@ const sonucYaz=(b,x)=>{const p=puan(b,x);return p.q?p.d+'/'+p.q+' soru':p.n-p.y+
 const dogru=p=>p.q?p.d:p.n-p.y,eksik=(b,x)=>dogru(puan(b,x))<esik(b,ALT);
 function sonCiz(b,x){
 const p=puan(b,x),dg=dogru(p),es=esik(b,ALT),az=dg<es,ne=p.q?'doğru':'doğru açıklama';
+const numara=no?'<p class="nu">Numaranız: <b>'+no+'</b><button class="ince" id="degis">Değiştir</button></p>':''; /* telefon paylaşılıyor olabilir, göndermeden önce görülsün */
 const don='<svg class="im" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M16.9 13.6a5.2 5.2 0 1 1-1.2-5.1l1.6 1.6M17.5 6.4v3.8h-3.8"/></svg>'; /* baştan */
-ic.innerHTML='<div class="bit'+(az?' az':'')+'">'+(az?don:im(1))+'<h1 tabindex="-1">'+(az?'Bir kez daha çözün':'Bitti')+'</h1><p>'+(p.d<p.q?p.q+' sorunun '+(p.q-p.d)+'’'+BE[p.q-p.d]+' yanlış yaptınız.':sonuc(p.y,p.n))+'</p></div>'+(x.gon?'<div class="uy">'+(az?'Bu sonuç sayılmaz: en az '+es+' '+ne+' gerekiyor. Baştan çözüp yeniden gönderin.':'Formda “Gönder”e basmadıysanız sonuç hocanıza ulaşmadı.')+'<br><button class="ince" id="yine">Formu yeniden aç</button><button class="ince" id="degis">Numaram '+no+' değil</button></div>':'')+yanlislar(b,x)+(az?x.gon?'':'<button class="ince" id="boyle">Bu hâliyle gönder</button>':'<button class="ince" id="bastan">Baştan çöz</button>');
-const bastan=()=>{const y=yeni(b);y.n=(x.n||1)+1;y.ilk=iz(b,x);y.son=x.son;st.b[b.h]=y;kaydet();ciz()},sor=()=>{numSor=true;ciz()},gonder=()=>no?formAc(b,x):sor();
+ic.innerHTML='<div class="bit'+(az?' az':'')+'">'+(az?don:im(1))+'<h1 tabindex="-1">'+(az?'Bir kez daha çözün':'Bitti')+'</h1><p>'+(p.d<p.q?p.q+' sorunun '+(p.q-p.d)+'’'+BE[p.q-p.d]+' yanlış yaptınız.':sonuc(p.y,p.n))+'</p></div>'+(x.gon?'<div class="uy">'+(az?'Bu sonuç sayılmaz: en az '+es+' '+ne+' gerekiyor. Baştan çözüp yeniden gönderin.':'Formda “Gönder”e basmadıysanız sonuç hocanıza ulaşmadı.')+'<br><button class="ince" id="yine">Formu yeniden aç</button><button class="ince" id="degis">Numaram '+no+' değil</button></div>':'')+yanlislar(b,x)+(az?x.gon?'':'<button class="ince" id="boyle">Bu hâliyle gönder</button>'+numara:'<button class="ince" id="bastan">Baştan çöz</button>');
+const bastan=()=>{const y=yeni(b);y.kod=x.kod;y.n=(x.n||1)+1;y.ilk=iz(b,x);y.son=x.son;st.b[b.h]=y;kaydet();ciz()},sor=()=>{numSor=true;ciz()},gonder=()=>no?formAc(b,x):sor();
 if($('bastan'))$('bastan').onclick=bastan;
-if(x.gon){$('yine').onclick=()=>formAc(b,x);$('degis').onclick=sor}
+if(x.gon)$('yine').onclick=()=>formAc(b,x);
 if(az){if($('boyle'))$('boyle').onclick=gonder;if(!x.gon)bildir(null,'Bu bölüm en az '+es+' '+ne+'yla sayılır, sizde '+(dg||'hiç')+' doğru '+(dg?'var':'yok')+'. Yanlışlarınıza bakıp baştan çözün.');dugme('Baştan çöz',bastan)}
 else if(x.gon)dugme('Başa dön',()=>{location.hash=''});
-else{bildir(null,(!x.son?'Sonucu hocanıza gönderin.':x.son<gunu(Date.now())?'Süre '+gunAd(x.son)+' günü doldu, yine de gönderebilirsiniz.':'Son gün '+gunAd(x.son)+'.')+(p.q-p.d||p.y?' Yanlışlarınız puanınızı düşürmez, hocanız nerede takıldığınızı görür.':''));dugme('Sonucu gönder',gonder)}
+else{bildir(null,(!x.son?'Sonucu hocanıza gönderin.':x.son<gunu(Date.now())?'Süre '+gunAd(x.son)+' günü doldu, yine de gönderebilirsiniz.':'Son gün '+gunAd(x.son)+'.')+(p.q-p.d||p.y?' Yanlışlarınız puanınızı düşürmez, hocanız nerede takıldığınızı görür.':'')+numara);dugme('Sonucu gönder',gonder)}
+if($('degis'))$('degis').onclick=sor;
 }
 function numCiz(b,x){
 ic.innerHTML='<div class="form"><h1 tabindex="-1">Öğrenci numaranız</h1><label for="num">Son 5 hanesi</label><input id="num" inputmode="numeric" autocomplete="off" value="'+no+'"><button class="git" id="ac">Formu aç</button><p class="ym">Telefonunuz hatırlayacak, bir daha sorulmayacak.</p></div>';
@@ -446,7 +450,7 @@ n.oninput=bak;bak();n.onkeydown=e=>{if(e.key==='Enter'&&!a.disabled)a.click()};
 a.onclick=()=>{no=n.value;try{localStorage.setItem(NO,no)}catch{}numSor=false;a.textContent='Form açılıyor…';a.disabled=true;formAc(b,x)};
 }
 function formAc(b,x){
-const u=new URL(FORM),Y={12345:no,'bölüm':b.tam,'sonuç':sonucYaz(b,x),kod:[x.kod,x.n||1,iz(b,x),...x.son?[gunKod(b.h,x.son)]:[]].join('-')};
+const u=new URL(FORM),Y={12345:no,'bölüm':b.tam,'sonuç':sonucYaz(b,x),kod:[x.kod,x.n||1,iz(b,x)+(x.ilk?'~'+cevap(b,x):''),...x.son?[gunKod(b.h,x.son)]:[]].join('-')};
 [...u.searchParams].forEach(([k,d])=>{if(Object.hasOwn(Y,d))u.searchParams.set(k,Y[d])});u.searchParams.set('hl','tr');
 x.gon=1;kaydet();if(!ana.hidden){ana.textContent='Form açılıyor…';ana.disabled=true}
 location.href=u.href;
